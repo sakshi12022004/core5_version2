@@ -36,11 +36,21 @@
 .co5-row2 { display: flex; gap: 12px; }
 .co5-row2 .co5-field { flex: 1; }
 .co5-field label { display: block; font-size: 13px; font-weight: 600; color: var(--c-navy); margin-bottom: 6px; }
-.co5-field input[type=text], .co5-field input[type=email], .co5-field input[type=tel] {
+.co5-field input[type=text], .co5-field input[type=email], .co5-field input[type=tel], .co5-field select {
   width: 100%; height: 46px; padding: 0 14px; border: 1px solid var(--c-line); border-radius: 10px;
   font: inherit; font-size: 15px; color: var(--c-navy); background: #fff; transition: border-color .2s, box-shadow .2s;
 }
-.co5-field input:focus { outline: none; border-color: var(--c-gold); box-shadow: 0 0 0 3px rgba(201,147,42,0.16); }
+.co5-field select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230a1f4d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+  padding-right: 40px;
+  cursor: pointer;
+}
+.co5-field input:focus, .co5-field select:focus { outline: none; border-color: var(--c-gold); box-shadow: 0 0 0 3px rgba(201,147,42,0.16); }
 .co5-file { position: relative; display: flex; align-items: center; gap: 12px; padding: 14px; border: 1.5px dashed var(--c-line); border-radius: 10px; cursor: pointer; transition: border-color .2s, background .2s; }
 .co5-file:hover { border-color: var(--c-gold); background: rgba(201,147,42,0.04); }
 .co5-file input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
@@ -266,7 +276,7 @@
         <div>
           <h4>Cloud Solutions Architect</h4>
           <div class="job-meta">
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg>Mumbai / Remote</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg>Mumbai / Lucknow · On-site</span>
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3M12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>Full-time</span>
           </div>
         </div>
@@ -276,7 +286,7 @@
         <div>
           <h4>DevOps Engineer</h4>
           <div class="job-meta">
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg>Mumbai / Remote</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg>Mumbai / Lucknow · On-site</span>
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3M12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>Full-time</span>
           </div>
         </div>
@@ -286,7 +296,7 @@
         <div>
           <h4>Security Analyst</h4>
           <div class="job-meta">
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg>Mumbai</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg>Mumbai / Lucknow · On-site</span>
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3M12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>Full-time</span>
           </div>
         </div>
@@ -296,7 +306,7 @@
         <div>
           <h4>Data Engineer</h4>
           <div class="job-meta">
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg>Remote</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg>Mumbai / Lucknow · On-site</span>
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3M12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>Full-time</span>
           </div>
         </div>
@@ -306,7 +316,17 @@
         <div>
           <h4>Business Development Executive</h4>
           <div class="job-meta">
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg>Mumbai</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg>Mumbai / Lucknow · On-site</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3M12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>Full-time</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-dark btn-sm co5-apply-btn">Apply now</button>
+      </div>
+      <div class="job-row reveal spotlight">
+        <div>
+          <h4>Techno Commercial/Executive</h4>
+          <div class="job-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg>Mumbai / Lucknow · On-site</span>
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3M12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>Full-time</span>
           </div>
         </div>
@@ -425,6 +445,15 @@
       <div class="co5-field">
         <label for="co5Phone">Phone number</label>
         <input type="tel" id="co5Phone" name="Phone" autocomplete="tel" required>
+      </div>
+      <div class="co5-field">
+        <label for="co5Location">Preferred location</label>
+        <select id="co5Location" name="Preferred Location" required>
+          <option value="" disabled selected>Select location</option>
+          <option value="Mumbai">Mumbai</option>
+          <option value="Lucknow">Lucknow</option>
+          <option value="Both / Flexible">Both / Flexible</option>
+        </select>
       </div>
       <div class="co5-field">
         <label for="co5Resume">Resume (PDF or Word, max 10 MB)</label>

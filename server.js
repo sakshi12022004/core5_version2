@@ -38,22 +38,25 @@ const cfg = {
   contact_to: process.env.CONTACT_TO || fileCfg.contact_to || process.env.SMTP_USER || fileCfg.smtp_user,
 };
 
-if (!cfg.smtp_user || !cfg.smtp_pass) {
-  console.error('ERROR: SMTP credentials missing. Set SMTP_USER and SMTP_PASS as environment variables, or fill in mail-config.json.');
-  process.exit(1);
+const hasSmtp = Boolean(cfg.smtp_user && cfg.smtp_pass);
+if (!hasSmtp) {
+  console.warn('[Core5] Warning: SMTP credentials missing (set SMTP_USER/SMTP_PASS or mail-config.json).');
+  console.warn('[Core5] Static website is running; contact form emails will be logged to console.');
 }
 
 const PORT = process.env.PORT || fileCfg.port || 3000;
 
-const transporter = nodemailer.createTransport({
-  host: cfg.smtp_host,
-  port: cfg.smtp_port,
-  secure: cfg.smtp_secure, // true for 465, false for 587
-  auth: {
-    user: cfg.smtp_user,
-    pass: String(cfg.smtp_pass).replace(/\s+/g, ''), // app passwords are shown with spaces
-  },
-});
+const transporter = hasSmtp
+  ? nodemailer.createTransport({
+      host: cfg.smtp_host,
+      port: cfg.smtp_port,
+      secure: cfg.smtp_secure, // true for 465, false for 587
+      auth: {
+        user: cfg.smtp_user,
+        pass: String(cfg.smtp_pass).replace(/\s+/g, ''), // app passwords are shown with spaces
+      },
+    })
+  : null;
 
 const app = express();
 app.use(express.urlencoded({ extended: true }));
@@ -162,6 +165,12 @@ app.post('/send', async (req, res) => {
     message: message,
     ts: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
   });
+
+  if (!transporter) {
+    console.log('[Core5] Contact form submission (mock/logged, SMTP not configured):');
+    console.log(mail.text);
+    return res.json({ success: true });
+  }
 
   try {
     await transporter.sendMail({
