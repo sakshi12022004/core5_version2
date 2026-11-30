@@ -143,7 +143,7 @@ h1, h2, h3, h4, h5 { font-family: var(--font-head); font-weight: 600; line-heigh
   .site-header { background: rgba(255,255,255,0.95); backdrop-filter: saturate(1.6) blur(14px); -webkit-backdrop-filter: saturate(1.6) blur(14px); }
 }
 .site-header.is-scrolled { height: 70px; border-bottom-color: var(--c-line); box-shadow: 0 8px 30px -18px rgba(7,20,51,0.25); }
-.site-header > .container { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 16px; }
+.site-header > .container { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 16px; height: 100%; position: relative; }
 
 .brand { display: flex; align-items: center; flex-shrink: 0; }
 .brand img { height: 54px; width: auto; transition: height .35s var(--ease-out); }
@@ -151,6 +151,7 @@ h1, h2, h3, h4, h5 { font-family: var(--font-head); font-weight: 600; line-heigh
 
 .nav-desktop { display: flex; align-items: center; gap: 2px; }
 .nav-desktop > li { position: relative; }
+.nav-desktop > li.has-dropdown { position: static; }
 .nav-desktop > li > a {
   position: relative;
   display: flex; align-items: center; gap: 6px;
@@ -194,9 +195,10 @@ h1, h2, h3, h4, h5 { font-family: var(--font-head); font-weight: 600; line-heigh
    ============================================================ */
 .dropdown {
   position: absolute;
-  top: calc(100% + 14px);
+  top: calc(100% + 10px);
   left: 50%;
-  width: 860px;
+  width: min(860px, calc(100% - 32px));
+  max-width: 860px;
   background: #eef3f7;
   border: 1px solid rgba(203, 213, 225, 0.9);
   border-radius: 20px;
@@ -615,6 +617,7 @@ a[href^="tel:"].is-vibrating {
    Shared content components (inner pages)
    ============================================================ */
 .icon-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--c-line); border-radius: var(--radius-lg); overflow: hidden; background: #fff; }
+.icon-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
 .icon-card {
   position: relative;
   padding: 40px 34px 36px;
@@ -950,7 +953,7 @@ a.case-card:hover .case-readmore svg { transform: translateX(4px); }
   .section { padding: 88px 0; }
   .section-head { margin-bottom: 44px; }
   .page-banner { padding: 96px 0 64px; min-height: 0; }
-  .icon-grid, .value-grid, .team-grid { grid-template-columns: 1fr; }
+  .icon-grid, .icon-grid.cols-2, .value-grid, .team-grid { grid-template-columns: 1fr; }
   .icon-card { border-right: none; }
   .form-row { grid-template-columns: 1fr; }
   .form-card, .contact-info-card { padding: 28px; }
