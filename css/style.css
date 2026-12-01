@@ -636,6 +636,36 @@ a[href^="tel:"].is-vibrating {
   transition: transform .4s var(--ease-out);
 }
 .icon-card:hover .ico, .value-card:hover .ico { transform: translateY(-3px) rotate(-4deg); }
+.icon-card .ico.ico-logo,
+.icon-card .ico.ico-logo-wide {
+  background: transparent;
+  padding: 0;
+}
+.icon-card .ico.ico-logo {
+  overflow: hidden;
+}
+.icon-card .ico.ico-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.icon-card .ico.ico-logo-wide {
+  width: auto;
+  justify-content: flex-start;
+  border-radius: 0;
+}
+.icon-card .ico.ico-logo-wide img {
+  height: 24px;
+  width: auto;
+  max-width: 190px;
+  object-fit: contain;
+  display: block;
+}
+.icon-card .ico.ico-logo-wide.ico-logo-tall img {
+  height: 44px;
+}
+.icon-card:hover .ico.ico-logo-wide { transform: translateY(-3px); }
 .icon-card .ico svg, .value-card .ico svg { width: 22px; height: 22px; color: var(--c-gold-light); }
 .icon-card h4 { font-size: 21px; margin-bottom: 12px; }
 .icon-card p { color: var(--c-slate); font-size: 15px; line-height: 1.7; }
