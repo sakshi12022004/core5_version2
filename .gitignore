@@ -6,3 +6,4 @@ Thumbs.db
 # Mail secrets — never commit the live SMTP app password
 mail-config.php
 mail-config.json
+.env

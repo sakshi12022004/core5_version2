@@ -1133,3 +1133,38 @@ a.case-card:hover .case-readmore svg { transform: translateX(4px); }
     gap: 28px;
   }
 }
+
+/* ===== Anti-spam CAPTCHA widget (js/anti-spam.js) =====
+   Inherits label/input styling from the host form's field class
+   (.form-group on Contact, .co5-field on Careers). */
+.c5-captcha { margin-bottom: 16px; }
+.c5-captcha-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.c5-captcha-head label { margin: 0; }
+.c5-captcha-img {
+  display: inline-flex; align-items: center; justify-content: center; width: 140px; height: 40px;
+  border: 1px solid var(--c-line); border-radius: 8px; overflow: hidden; background: #eef2f9;
+}
+.c5-captcha-img img { display: block; width: 140px; height: 40px; user-select: none; -webkit-user-drag: none; }
+.c5-captcha-img img[hidden] { display: none; } /* the display:block above would otherwise override [hidden] */
+.c5-captcha.is-loading .c5-captcha-img { opacity: .55; }
+.c5-captcha-img.is-error { border-color: #e8b4ae; background: #fdf3f2; }
+.c5-captcha-img.is-error::after {
+  content: "Not loaded"; font-family: var(--font-body); font-size: 13px; font-weight: 600;
+  letter-spacing: normal; text-transform: none; color: #c0392b;
+}
+.c5-captcha > input[type=text] { width: 100%; max-width: 220px; }
+.c5-captcha-refresh {
+  flex: 0 0 auto; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--c-line); border-radius: 10px; background: #fff; color: var(--c-navy); cursor: pointer;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+.c5-captcha-refresh:hover { border-color: var(--c-gold); background: var(--c-mist); }
+.c5-captcha-refresh:focus-visible { outline: 2px solid var(--c-signal); outline-offset: 2px; }
+.c5-captcha-refresh:disabled { cursor: wait; opacity: .6; }
+.c5-captcha-refresh svg { width: 18px; height: 18px; }
+.c5-captcha.is-loading .c5-captcha-refresh svg { animation: c5-spin .8s linear infinite; }
+@keyframes c5-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .c5-captcha.is-loading .c5-captcha-refresh svg { animation: none; } }
+.c5-captcha-msg { display: none; margin: 8px 0 0; font-size: 13px; color: #c0392b; }
+.c5-captcha.has-msg .c5-captcha-msg { display: block; }
+.c5-hp { position: absolute !important; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }

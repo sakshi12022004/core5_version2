@@ -7,5 +7,6 @@
   "smtp_pass": "your-16-char-google-app-password",
   "from_name": "Core5 Website",
   "contact_to": "enquiry@core5.co.in",
+  "careers_to": "hr@core5.co.in",
   "port": 3000
 }

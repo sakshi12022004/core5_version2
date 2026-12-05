@@ -456,6 +456,7 @@
 </button>
 
 <script src="js/main.js"></script>
+<script src="js/anti-spam.js"></script>
 <script>document.querySelector('.back-top').addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });</script>
 <script>
 (function () {
@@ -465,19 +466,32 @@
   var successEl = document.getElementById('contactSuccess');
   var btn = form.querySelector('button[type="submit"]');
   var btnLabel = btn.innerHTML;
+  var captcha = Core5AntiSpam.attach(form, { form: 'contact', fieldClass: 'form-group', before: errorEl });
+  var sending = false;
 
   function showError() {
+    sending = false;
     btn.disabled = false;
     btn.innerHTML = btnLabel;
+    captcha.refresh();
     errorEl.innerHTML = 'Sorry, we could not send your message right now. Please try again, or email us directly at <a href="mailto:enquiry@core5.co.in" style="color:var(--c-gold-dark);font-weight:600;">enquiry@core5.co.in</a>.';
     errorEl.classList.add('show');
   }
 
+  function resetButton() {
+    sending = false;
+    btn.disabled = false;
+    btn.innerHTML = btnLabel;
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (sending) return; // no duplicate submissions
     errorEl.classList.remove('show');
     if (!form.checkValidity()) { form.reportValidity(); return; }
+    if (!captcha.isReady()) return;
 
+    sending = true;
     btn.disabled = true;
     btn.innerHTML = 'Sending…';
 
@@ -487,11 +501,24 @@
       headers: { 'Accept': 'application/json' }
     })
       .then(function (r) {
-        return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, data: d }; });
+        return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, status: r.status, data: d }; });
       })
       .then(function (res) {
+        if (captcha.handleResponse(res.status, res.data)) { resetButton(); return; }
         var ok = res.ok && res.data.success !== false && res.data.success !== 'false';
-        if (!ok) throw new Error('send-failed');
+        if (!ok) {
+          // Server-side validation message (e.g. invalid email) if there is one.
+          if (res.status === 400 && res.data.message) {
+            resetButton();
+            errorEl.textContent = res.data.message;
+            errorEl.classList.add('show');
+            captcha.refresh();
+            return;
+          }
+          throw new Error('send-failed');
+        }
+        sending = false;
+        captcha.refresh(); // challenge is single-use; have a fresh one ready
         form.hidden = true;
         successEl.hidden = false;
         successEl.scrollIntoView({ behavior: 'smooth', block: 'center' });

@@ -604,6 +604,21 @@
         <div class="job-list">
           <div class="job-row reveal spotlight">
             <div>
+              <h4>Business Development Executive</h4>
+              <div class="job-meta">
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>Mumbai / Lucknow · On-site</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 8v4l3 3M12 2a10 10 0 100 20 10 10 0 000-20z" />
+                  </svg>Full-time</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-dark btn-sm co5-apply-btn">Apply now</button>
+          </div>
+          <div class="job-row reveal spotlight">
+            <div>
               <h4>Techno Commercial - Executive/Manager</h4>
               <div class="job-meta">
                 <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -747,8 +762,8 @@
         </svg>
       </button>
 
-      <form class="co5-form" id="co5Form" action="https://formsubmit.co/hr@core5.co.in" method="POST"
-        enctype="multipart/form-data" target="co5ApplyIframe" novalidate>
+      <form class="co5-form" id="co5Form" action="/apply" method="POST"
+        enctype="multipart/form-data" novalidate>
         <p class="co5-eyebrow">Apply now</p>
         <h3 id="co5Title">Apply for this role</h3>
         <p class="co5-sub" id="co5Role">Core5 Systems &amp; Services</p>
@@ -794,10 +809,7 @@
         </div>
         <p class="co5-error" id="co5Error"></p>
 
-        <!-- FormSubmit control fields -->
-        <input type="hidden" name="_subject" id="co5Subject" value="New job application — Core5">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
+        <!-- Application control fields (CAPTCHA is inserted above the submit button by js/anti-spam.js) -->
         <input type="hidden" name="Position" id="co5Position" value="">
         <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 
@@ -821,19 +833,15 @@
       </div>
     </div>
   </div>
-  <iframe name="co5ApplyIframe" id="co5ApplyIframe" title="Application submission" style="display:none"
-    aria-hidden="true"></iframe>
-
   <script src="js/main.js"></script>
+  <script src="js/anti-spam.js"></script>
   <script>document.querySelector('.back-top').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });</script>
   <script>
     (function () {
       var modal = document.getElementById('co5Modal');
       var form = document.getElementById('co5Form');
-      var iframe = document.getElementById('co5ApplyIframe');
       var roleEl = document.getElementById('co5Role');
       var titleEl = document.getElementById('co5Title');
-      var subjectEl = document.getElementById('co5Subject');
       var positionEl = document.getElementById('co5Position');
       var fileInput = document.getElementById('co5Resume');
       var fileText = document.getElementById('co5FileText');
@@ -844,6 +852,7 @@
       var lastFocused = null;
       var submitting = false;
       var MAX_BYTES = 10 * 1024 * 1024;
+      var captcha = Core5AntiSpam.attach(form, { form: 'careers', fieldClass: 'co5-field', before: errorEl });
 
       function openModal(position) {
         lastFocused = document.activeElement;
@@ -851,7 +860,6 @@
         titleEl.textContent = isGeneral ? 'Send us your resume' : 'Apply for this role';
         roleEl.textContent = isGeneral ? 'General application — Core5 Systems & Services' : position;
         positionEl.value = position || 'General Application';
-        subjectEl.value = 'New job application — ' + (position || 'General Application');
         modal.classList.remove('is-done');
         modal.classList.add('open');
         modal.setAttribute('aria-hidden', 'false');
@@ -873,6 +881,8 @@
         errorEl.classList.remove('show');
         submitBtn.classList.remove('loading');
         submitBtn.disabled = false;
+        submitting = false;
+        captcha.refresh(); // fresh single-use challenge for the next application
       }
 
       // Open triggers
@@ -912,50 +922,66 @@
         errorEl.classList.add('show');
       }
 
-      // Submit -> real multipart POST into the hidden iframe (keeps the page, shows the tick)
+      // Submit -> multipart POST to /apply (anti-spam checked server-side), keeps the page, shows the tick
       form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (submitting) return; // no duplicate submissions
         errorEl.classList.remove('show');
 
         if (!form.checkValidity()) {
-          e.preventDefault();
           form.reportValidity();
           return;
         }
         var f = fileInput.files && fileInput.files[0];
-        if (!f) { e.preventDefault(); showError('Please attach your resume.'); return; }
-        if (f.size > MAX_BYTES) { e.preventDefault(); showError('Resume is larger than 10 MB. Please upload a smaller file.'); return; }
+        if (!f) { showError('Please attach your resume.'); return; }
+        if (f.size > MAX_BYTES) { showError('Resume is larger than 10 MB. Please upload a smaller file.'); return; }
+        if (!captcha.isReady()) return;
 
-        // let the native submit proceed into the iframe
         submitting = true;
         submitBtn.classList.add('loading');
         submitBtn.disabled = true;
-        // if the service never responds (network / server down), surface a real error
-        clearTimeout(window.co5Timer);
-        window.co5Timer = setTimeout(markError, 15000);
+
+        // Abort if the server never answers (network / server down) and surface a real error.
+        var ctrl = window.AbortController ? new AbortController() : null;
+        var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 60000);
+
+        fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' },
+          signal: ctrl ? ctrl.signal : undefined
+        })
+          .then(function (r) {
+            return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, status: r.status, data: d }; });
+          })
+          .then(function (res) {
+            clearTimeout(timer);
+            if (captcha.handleResponse(res.status, res.data)) { unlock(); return; }
+            if (res.ok && res.data.success === true) { markDone(); return; }
+            if (res.status === 400 && res.data.message) { unlock(); showError(res.data.message); captcha.refresh(); return; }
+            markError();
+          })
+          .catch(function () { clearTimeout(timer); markError(); });
       });
 
-      function markDone() {
-        if (!submitting) return; // already handled
+      function unlock() {
         submitting = false;
-        clearTimeout(window.co5Timer);
+        submitBtn.classList.remove('loading');
+        submitBtn.disabled = false;
+      }
+
+      function markDone() {
+        unlock();
+        captcha.refresh(); // the used challenge is burned; ready a new one if the modal is reopened
         modal.classList.add('is-done');
       }
 
       function markError() {
-        if (!submitting) return;
-        submitting = false;
-        clearTimeout(window.co5Timer);
-        submitBtn.classList.remove('loading');
-        submitBtn.disabled = false;
+        unlock();
+        captcha.refresh();
         errorEl.innerHTML = 'Sorry, we could not send your application right now. Please try again, or email your resume directly to <a href="mailto:hr@core5.co.in" style="color:var(--c-gold-dark);font-weight:600;">hr@core5.co.in</a>.';
         errorEl.classList.add('show');
       }
-
-      // iframe load = FormSubmit actually responded -> treat as submitted
-      iframe.addEventListener('load', function () {
-        if (!submitting) return; // ignore the initial blank load
-        markDone();
-      });
     })();
   </script>
 </body>
