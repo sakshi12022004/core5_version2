@@ -1,185 +1,531 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Careers | Core5 Systems &amp; Services</title>
-<meta name="description" content="Join Core5 Systems & Services — build your career in cloud, security, data and engineering alongside a team with 100+ years of combined experience.">
-<link rel="icon" href="assets/img/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<script>document.documentElement.classList.add('js')</script>
-<style>
-/* ===== Job application modal ===== */
-.co5-apply-btn { cursor: pointer; font: inherit; }
-.co5-modal { position: fixed; inset: 0; z-index: 2000; display: none; align-items: flex-start; justify-content: center; padding: 40px 16px; overflow-y: auto; }
-.co5-modal.open { display: flex; }
-.co5-modal-backdrop { position: fixed; inset: 0; background: rgba(7,20,51,0.62); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); animation: co5-fade .25s ease; }
-.co5-dialog {
-  position: relative; z-index: 1; width: 100%; max-width: 460px; margin: auto;
-  background: #fff; border-radius: 20px; padding: 30px 30px 28px;
-  box-shadow: 0 40px 90px -30px rgba(7,20,51,0.55); animation: co5-pop .3s cubic-bezier(.16,1,.3,1);
-}
-@keyframes co5-fade { from { opacity: 0; } }
-@keyframes co5-pop { from { opacity: 0; transform: translateY(16px) scale(.97); } }
-.co5-close {
-  position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
-  border: 1px solid var(--c-line); border-radius: 50%; background: #fff; cursor: pointer; color: var(--c-navy); transition: background .2s, border-color .2s;
-}
-.co5-close:hover { background: var(--c-mist, #f4f6fb); border-color: var(--c-navy); }
-.co5-close svg { width: 18px; height: 18px; }
-.co5-eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--c-gold-dark); margin: 0 0 6px; }
-.co5-dialog h3 { font-size: 22px; margin: 0 0 4px; color: var(--c-navy); }
-.co5-dialog .co5-sub { font-size: 14px; color: var(--c-slate); margin: 0 0 20px; }
-.co5-field { margin-bottom: 14px; }
-.co5-row2 { display: flex; gap: 12px; }
-.co5-row2 .co5-field { flex: 1; }
-.co5-field label { display: block; font-size: 13px; font-weight: 600; color: var(--c-navy); margin-bottom: 6px; }
-.co5-field input[type=text], .co5-field input[type=email], .co5-field input[type=tel], .co5-field select {
-  width: 100%; height: 46px; padding: 0 14px; border: 1px solid var(--c-line); border-radius: 10px;
-  font: inherit; font-size: 15px; color: var(--c-navy); background: #fff; transition: border-color .2s, box-shadow .2s;
-}
-.co5-field select {
-  appearance: none;
-  -webkit-appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230a1f4d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 14px center;
-  background-size: 16px;
-  padding-right: 40px;
-  cursor: pointer;
-}
-.co5-field input:focus, .co5-field select:focus { outline: none; border-color: var(--c-gold); box-shadow: 0 0 0 3px rgba(201,147,42,0.16); }
-.co5-file { position: relative; display: flex; align-items: center; gap: 12px; padding: 14px; border: 1.5px dashed var(--c-line); border-radius: 10px; cursor: pointer; transition: border-color .2s, background .2s; }
-.co5-file:hover { border-color: var(--c-gold); background: rgba(201,147,42,0.04); }
-.co5-file input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-.co5-file svg { width: 22px; height: 22px; color: var(--c-gold-dark); flex-shrink: 0; }
-.co5-file-text { font-size: 13.5px; color: var(--c-slate); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.co5-file-text b { color: var(--c-navy); font-weight: 600; }
-.co5-submit {
-  width: 100%; height: 50px; margin-top: 8px; border: none; border-radius: 10px; cursor: pointer;
-  background: var(--c-navy); color: #fff; font: inherit; font-size: 15px; font-weight: 600;
-  display: flex; align-items: center; justify-content: center; gap: 10px; transition: background .2s, transform .15s;
-}
-.co5-submit:hover { background: #0a1f4d; }
-.co5-submit:disabled { opacity: .7; cursor: default; }
-.co5-spinner { width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.4); border-top-color: #fff; border-radius: 50%; animation: co5-spin .7s linear infinite; display: none; }
-.co5-submit.loading .co5-spinner { display: block; }
-.co5-submit.loading .co5-submit-label { opacity: .85; }
-@keyframes co5-spin { to { transform: rotate(360deg); } }
-.co5-error { display: none; font-size: 13px; color: #c0392b; margin: 4px 0 10px; }
-.co5-error.show { display: block; }
-.co5-note { font-size: 11.5px; color: var(--c-slate); text-align: center; margin: 14px 0 0; line-height: 1.5; }
-/* success */
-.co5-success { display: none; text-align: center; padding: 14px 4px 6px; }
-.co5-modal.is-done .co5-form { display: none; }
-.co5-modal.is-done .co5-success { display: block; animation: co5-fade .3s ease; }
-.co5-check { width: 84px; height: 84px; margin: 0 auto 20px; border-radius: 50%; background: #e8f7ee; display: flex; align-items: center; justify-content: center; }
-.co5-check svg { width: 44px; height: 44px; }
-.co5-check .tick { stroke: #1ea860; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; fill: none; stroke-dasharray: 36; stroke-dashoffset: 36; animation: co5-draw .5s .15s cubic-bezier(.65,0,.45,1) forwards; }
-.co5-check .ring { stroke: #1ea860; stroke-width: 2.5; fill: none; stroke-dasharray: 150; stroke-dashoffset: 150; animation: co5-draw .55s cubic-bezier(.65,0,.45,1) forwards; }
-@keyframes co5-draw { to { stroke-dashoffset: 0; } }
-.co5-success h3 { color: var(--c-navy); margin: 0 0 8px; }
-.co5-success p { color: var(--c-slate); font-size: 14.5px; margin: 0 0 22px; }
-.co5-success .btn { margin: 0 auto; }
-@media (max-width: 480px) { .co5-row2 { flex-direction: column; gap: 0; } .co5-dialog { padding: 26px 20px 24px; } }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Careers | Core5 Systems &amp; Services</title>
+  <meta name="description"
+    content="Join Core5 Systems & Services — build your career in cloud, security, data and engineering alongside a team with 100+ years of combined experience.">
+  <link rel="icon" href="assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <style>
+    /* ===== Job application modal ===== */
+    .co5-apply-btn {
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .co5-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 40px 16px;
+      overflow-y: auto;
+    }
+
+    .co5-modal.open {
+      display: flex;
+    }
+
+    .co5-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 20, 51, 0.62);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      animation: co5-fade .25s ease;
+    }
+
+    .co5-dialog {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
+      margin: auto;
+      background: #fff;
+      border-radius: 20px;
+      padding: 30px 30px 28px;
+      box-shadow: 0 40px 90px -30px rgba(7, 20, 51, 0.55);
+      animation: co5-pop .3s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    @keyframes co5-fade {
+      from {
+        opacity: 0;
+      }
+    }
+
+    @keyframes co5-pop {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(.97);
+      }
+    }
+
+    .co5-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--c-line);
+      border-radius: 50%;
+      background: #fff;
+      cursor: pointer;
+      color: var(--c-navy);
+      transition: background .2s, border-color .2s;
+    }
+
+    .co5-close:hover {
+      background: var(--c-mist, #f4f6fb);
+      border-color: var(--c-navy);
+    }
+
+    .co5-close svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .co5-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--c-gold-dark);
+      margin: 0 0 6px;
+    }
+
+    .co5-dialog h3 {
+      font-size: 22px;
+      margin: 0 0 4px;
+      color: var(--c-navy);
+    }
+
+    .co5-dialog .co5-sub {
+      font-size: 14px;
+      color: var(--c-slate);
+      margin: 0 0 20px;
+    }
+
+    .co5-field {
+      margin-bottom: 14px;
+    }
+
+    .co5-row2 {
+      display: flex;
+      gap: 12px;
+    }
+
+    .co5-row2 .co5-field {
+      flex: 1;
+    }
+
+    .co5-field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--c-navy);
+      margin-bottom: 6px;
+    }
+
+    .co5-field input[type=text],
+    .co5-field input[type=email],
+    .co5-field input[type=tel],
+    .co5-field select {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      border: 1px solid var(--c-line);
+      border-radius: 10px;
+      font: inherit;
+      font-size: 15px;
+      color: var(--c-navy);
+      background: #fff;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .co5-field select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230a1f4d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 16px;
+      padding-right: 40px;
+      cursor: pointer;
+    }
+
+    .co5-field input:focus,
+    .co5-field select:focus {
+      outline: none;
+      border-color: var(--c-gold);
+      box-shadow: 0 0 0 3px rgba(201, 147, 42, 0.16);
+    }
+
+    .co5-file {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border: 1.5px dashed var(--c-line);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+
+    .co5-file:hover {
+      border-color: var(--c-gold);
+      background: rgba(201, 147, 42, 0.04);
+    }
+
+    .co5-file input[type=file] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .co5-file svg {
+      width: 22px;
+      height: 22px;
+      color: var(--c-gold-dark);
+      flex-shrink: 0;
+    }
+
+    .co5-file-text {
+      font-size: 13.5px;
+      color: var(--c-slate);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .co5-file-text b {
+      color: var(--c-navy);
+      font-weight: 600;
+    }
+
+    .co5-submit {
+      width: 100%;
+      height: 50px;
+      margin-top: 8px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: var(--c-navy);
+      color: #fff;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background .2s, transform .15s;
+    }
+
+    .co5-submit:hover {
+      background: #0a1f4d;
+    }
+
+    .co5-submit:disabled {
+      opacity: .7;
+      cursor: default;
+    }
+
+    .co5-spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: co5-spin .7s linear infinite;
+      display: none;
+    }
+
+    .co5-submit.loading .co5-spinner {
+      display: block;
+    }
+
+    .co5-submit.loading .co5-submit-label {
+      opacity: .85;
+    }
+
+    @keyframes co5-spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .co5-error {
+      display: none;
+      font-size: 13px;
+      color: #c0392b;
+      margin: 4px 0 10px;
+    }
+
+    .co5-error.show {
+      display: block;
+    }
+
+    .co5-note {
+      font-size: 11.5px;
+      color: var(--c-slate);
+      text-align: center;
+      margin: 14px 0 0;
+      line-height: 1.5;
+    }
+
+    /* success */
+    .co5-success {
+      display: none;
+      text-align: center;
+      padding: 14px 4px 6px;
+    }
+
+    .co5-modal.is-done .co5-form {
+      display: none;
+    }
+
+    .co5-modal.is-done .co5-success {
+      display: block;
+      animation: co5-fade .3s ease;
+    }
+
+    .co5-check {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: #e8f7ee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .co5-check svg {
+      width: 44px;
+      height: 44px;
+    }
+
+    .co5-check .tick {
+      stroke: #1ea860;
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      stroke-dasharray: 36;
+      stroke-dashoffset: 36;
+      animation: co5-draw .5s .15s cubic-bezier(.65, 0, .45, 1) forwards;
+    }
+
+    .co5-check .ring {
+      stroke: #1ea860;
+      stroke-width: 2.5;
+      fill: none;
+      stroke-dasharray: 150;
+      stroke-dashoffset: 150;
+      animation: co5-draw .55s cubic-bezier(.65, 0, .45, 1) forwards;
+    }
+
+    @keyframes co5-draw {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .co5-success h3 {
+      color: var(--c-navy);
+      margin: 0 0 8px;
+    }
+
+    .co5-success p {
+      color: var(--c-slate);
+      font-size: 14.5px;
+      margin: 0 0 22px;
+    }
+
+    .co5-success .btn {
+      margin: 0 auto;
+    }
+
+    @media (max-width: 480px) {
+      .co5-row2 {
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .co5-dialog {
+        padding: 26px 20px 24px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<a class="skip-link" href="#main">Skip to content</a>
-<div class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
-<header class="site-header">
-  <div class="container">
-    <a href="index.html" class="brand"><img src="assets/img/logo.png" alt="Core5 Systems &amp; Services" width="1600" height="575"></a>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand"><img src="assets/img/logo.png" alt="Core5 Systems &amp; Services" width="1600"
+          height="575"></a>
 
-    <nav aria-label="Primary">
-    <ul class="nav-desktop">
+      <nav aria-label="Primary">
+        <ul class="nav-desktop">
+          <li><a href="about.html">About Us</a></li>
+          <li class="has-dropdown">
+            <a href="services.html">Services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <path d="M6 9l6 6 6-6" />
+              </svg></a>
+            <div class="dropdown">
+              <div class="mega-menu-grid">
+                <!-- Products Column -->
+                <div class="mega-col">
+                  <div class="mega-heading">SaaS Products</div>
+                  <div class="mega-list">
+                    <a href="https://core5medisys.io" target="_blank" rel="noopener" class="mega-item">
+                      <span class="mega-title">Medisys</span>
+                      <span class="mega-desc">Healthcare ERP &amp; clinical EHR suite</span>
+                    </a>
+                    <a href="https://core5.io" target="_blank" rel="noopener" class="mega-item">
+                      <span class="mega-title">Core5 Academy</span>
+                      <span class="mega-desc">Cloud LMS &amp; digital learning platform</span>
+                    </a>
+                    <a href="https://mycloudnexus.io" target="_blank" rel="noopener" class="mega-item">
+                      <span class="mega-title">MyCloudNexus</span>
+                      <span class="mega-desc">Multi-cloud FinOps &amp; cost intelligence</span>
+                    </a>
+                    <a href="https://core5elevate.com" target="_blank" rel="noopener" class="mega-item">
+                      <span class="mega-title">Elevate</span>
+                      <span class="mega-desc">Next-gen HRMS, payroll &amp; talent suite</span>
+                    </a>
+                    <a href="https://orgplus.in" target="_blank" rel="noopener" class="mega-item">
+                      <span class="mega-title">MyOrg</span>
+                      <span class="mega-desc">Enterprise workspace &amp; team collaboration</span>
+                    </a>
+                    <a href="https://ekbharat.ai" target="_blank" rel="noopener" class="mega-item">
+                      <span class="mega-title">Bharat.ai</span>
+                      <span class="mega-desc">GPU sales/rental, agentic workflows &amp; AI agents</span>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Services Column -->
+                <div class="mega-col">
+                  <div class="mega-heading">Services</div>
+                  <div class="mega-list">
+                    <a href="services.html#cloud" class="mega-item">
+                      <span class="mega-title">Cloud &amp; Infrastructure</span>
+                      <span class="mega-desc">Strategy, cloud migration &amp; managed ops</span>
+                    </a>
+                    <a href="services.html#devops" class="mega-item">
+                      <span class="mega-title">Development &amp; DevOps</span>
+                      <span class="mega-desc">Custom software &amp; CI/CD engineering</span>
+                    </a>
+                    <a href="services.html#data" class="mega-item">
+                      <span class="mega-title">Data, Analytics &amp; AI</span>
+                      <span class="mega-desc">Big data, predictive ML &amp; automation</span>
+                    </a>
+                    <a href="services.html#security" class="mega-item">
+                      <span class="mega-title">Security &amp; Compliance</span>
+                      <span class="mega-desc">Zero-trust architecture &amp; audits</span>
+                    </a>
+                    <a href="services.html#software" class="mega-item">
+                      <span class="mega-title">Software</span>
+                      <span class="mega-desc">Licensed product software</span>
+                    </a>
+                    <a href="services.html#erp" class="mega-item">
+                      <span class="mega-title">Enterprise ERP Solutions</span>
+                      <span class="mega-desc">Tailored implementation &amp; 24/7 support</span>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Flagship Core5 Card -->
+                <div class="mega-featured">
+                  <div class="mf-tag">Google Cloud Partner</div>
+                  <h4 class="mf-title">Core5 Cloud &amp; IT</h4>
+                  <p class="mf-desc">End-to-end cloud migration, custom software &amp; 24/7 enterprise managed
+                    engineering.</p>
+
+                  <div class="mf-preview">
+                    <img src="assets/img/services/core5-cloud-architecture.jpg"
+                      alt="Core5 Enterprise Cloud &amp; Infrastructure Architecture" loading="lazy">
+                  </div>
+
+                  <a href="contact.html" class="mf-cta">
+                    <span>Talk to our experts</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <path d="M5 12h14M13 5l7 7-7 7" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li><a href="case-studies.html">Case Studies</a></li>
+          <li><a href="careers.html" aria-current="page">Careers</a></li>
+          <li><a href="https://ekbharat.ai" target="_blank" rel="noopener">ekBharat.ai</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+919930419595" class="header-phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <path
+              d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+          </svg>99304 19595</a>
+        <a href="contact.html" class="header-quote-btn">
+          <span>Get a quote</span>
+          <span class="btn-arrow-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg></span>
+        </a>
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"
+          aria-controls="mobileNav"><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav" aria-label="Menu">
+    <button class="mobile-close" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2">
+        <path d="M18 6L6 18M6 6l12 12" />
+      </svg></button>
+    <ul>
       <li><a href="about.html">About Us</a></li>
-      <li class="has-dropdown">
-        <a href="services.html">Services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></a>
-        <div class="dropdown">
-          <div class="mega-menu-grid">
-            <!-- Products Column -->
-            <div class="mega-col">
-              <div class="mega-heading">SaaS Products</div>
-              <div class="mega-list">
-                <a href="https://core5medisys.io" target="_blank" rel="noopener" class="mega-item">
-                  <span class="mega-title">Medisys</span>
-                  <span class="mega-desc">Healthcare ERP &amp; clinical EHR suite</span>
-                </a>
-                <a href="https://core5.io" target="_blank" rel="noopener" class="mega-item">
-                  <span class="mega-title">Core5 Academy</span>
-                  <span class="mega-desc">Cloud LMS &amp; digital learning platform</span>
-                </a>
-                <a href="https://mycloudnexus.io" target="_blank" rel="noopener" class="mega-item">
-                  <span class="mega-title">MyCloudNexus</span>
-                  <span class="mega-desc">Multi-cloud FinOps &amp; cost intelligence</span>
-                </a>
-                <a href="https://core5elevate.com" target="_blank" rel="noopener" class="mega-item">
-                  <span class="mega-title">Elevate</span>
-                  <span class="mega-desc">Next-gen HRMS, payroll &amp; talent suite</span>
-                </a>
-                <a href="https://orgplus.in" target="_blank" rel="noopener" class="mega-item">
-                  <span class="mega-title">MyOrg</span>
-                  <span class="mega-desc">Enterprise workspace &amp; team collaboration</span>
-                </a>
-                <a href="https://ekbharat.ai" target="_blank" rel="noopener" class="mega-item">
-                  <span class="mega-title">Bharat.ai</span>
-                  <span class="mega-desc">GPU sales/rental, agentic workflows &amp; AI agents</span>
-                </a>
-              </div>
-            </div>
-
-            <!-- Services Column -->
-            <div class="mega-col">
-              <div class="mega-heading">Services</div>
-              <div class="mega-list">
-                <a href="services.html#cloud" class="mega-item">
-                  <span class="mega-title">Cloud &amp; Infrastructure</span>
-                  <span class="mega-desc">Strategy, cloud migration &amp; managed ops</span>
-                </a>
-                <a href="services.html#devops" class="mega-item">
-                  <span class="mega-title">Development &amp; DevOps</span>
-                  <span class="mega-desc">Custom software &amp; CI/CD engineering</span>
-                </a>
-                <a href="services.html#data" class="mega-item">
-                  <span class="mega-title">Data, Analytics &amp; AI</span>
-                  <span class="mega-desc">Big data, predictive ML &amp; automation</span>
-                </a>
-                <a href="services.html#security" class="mega-item">
-                  <span class="mega-title">Security &amp; Compliance</span>
-                  <span class="mega-desc">Zero-trust architecture &amp; audits</span>
-                </a>
-                <a href="services.html#software" class="mega-item">
-                  <span class="mega-title">Software</span>
-                  <span class="mega-desc">Licensed product software</span>
-                </a>
-                <a href="services.html#erp" class="mega-item">
-                  <span class="mega-title">Enterprise ERP Solutions</span>
-                  <span class="mega-desc">Tailored implementation &amp; 24/7 support</span>
-                </a>
-              </div>
-            </div>
-
-            <!-- Flagship Core5 Card -->
-            <div class="mega-featured">
-              <div class="mf-tag">Google Cloud Partner</div>
-              <h4 class="mf-title">Core5 Cloud &amp; IT</h4>
-              <p class="mf-desc">End-to-end cloud migration, custom software &amp; 24/7 enterprise managed engineering.</p>
-              
-              <div class="mf-preview">
-                <img src="assets/img/services/core5-cloud-architecture.jpg" alt="Core5 Enterprise Cloud &amp; Infrastructure Architecture" loading="lazy">
-              </div>
-
-              <a href="contact.html" class="mf-cta">
-                <span>Talk to our experts</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-              </a>
-            </div>
-          </div>
+      <li class="has-sub">
+        <a href="services.html" aria-expanded="false">Services <svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6" />
+          </svg></a>
+        <div class="sub">
+          <a href="services.html">All services</a>
+          <a href="services.html#cloud">Cloud &amp; Infrastructure</a>
+          <a href="services.html#devops">Development &amp; DevOps</a>
+          <a href="services.html#data">Data, Analytics &amp; AI</a>
+          <a href="services.html#security">Security &amp; Compliance</a>
+          <a href="services.html#software">Software</a>
+          <a href="services.html#erp">Enterprise Resource Planning</a>
+          <a href="services.html#staffing">Staffing &amp; Support</a>
         </div>
       </li>
       <li><a href="case-studies.html">Case Studies</a></li>
@@ -187,448 +533,431 @@
       <li><a href="https://ekbharat.ai" target="_blank" rel="noopener">ekBharat.ai</a></li>
       <li><a href="contact.html">Contact Us</a></li>
     </ul>
-    </nav>
-
-    <div class="header-actions">
-      <a href="tel:+919930419595" class="header-phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>99304 19595</a>
-      <a href="contact.html" class="header-quote-btn">
-        <span>Get a quote</span>
-        <span class="btn-arrow-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
-      </a>
-      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav"><span></span></button>
+    <div class="mobile-nav-foot">
+      <a href="contact.html" class="btn btn-gold">Get a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M13 5l7 7-7 7" />
+        </svg></a>
+      <a href="tel:+919930419595">+91 99304 19595</a>
+      <a href="mailto:info@core5.co.in">info@core5.co.in</a>
     </div>
   </div>
-</header>
 
-<div class="mobile-nav" id="mobileNav" aria-label="Menu">
-  <button class="mobile-close" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
-  <ul>
-    <li><a href="about.html">About Us</a></li>
-    <li class="has-sub">
-      <a href="services.html" aria-expanded="false">Services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></a>
-      <div class="sub">
-        <a href="services.html">All services</a>
-        <a href="services.html#cloud">Cloud &amp; Infrastructure</a>
-        <a href="services.html#devops">Development &amp; DevOps</a>
-        <a href="services.html#data">Data, Analytics &amp; AI</a>
-        <a href="services.html#security">Security &amp; Compliance</a>
-        <a href="services.html#software">Software</a>
-        <a href="services.html#erp">Enterprise Resource Planning</a>
-        <a href="services.html#staffing">Staffing &amp; Support</a>
-      </div>
-    </li>
-    <li><a href="case-studies.html">Case Studies</a></li>
-    <li><a href="careers.html" aria-current="page">Careers</a></li>
-    <li><a href="https://ekbharat.ai" target="_blank" rel="noopener">ekBharat.ai</a></li>
-      <li><a href="contact.html">Contact Us</a></li>
-  </ul>
-  <div class="mobile-nav-foot">
-    <a href="contact.html" class="btn btn-gold">Get a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
-    <a href="tel:+919930419595">+91 99304 19595</a>
-    <a href="mailto:info@core5.co.in">info@core5.co.in</a>
-  </div>
-</div>
+  <main id="main">
 
-<main id="main">
+    <section class="page-banner">
+      <div class="page-banner-img"><img src="assets/img/services/app-development.jpg" alt=""></div>
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>Careers</span></div>
+        <h1>Build your career at Core5</h1>
+        <p class="lead">Join a team with 100+ years of combined experience, working on real cloud, security and data
+          challenges for 1000+ customers worldwide.</p>
+      </div>
+    </section>
 
-<section class="page-banner">
-  <div class="page-banner-img"><img src="assets/img/services/app-development.jpg" alt=""></div>
-  <div class="container">
-    <div class="breadcrumb"><a href="index.html">Home</a> / <span>Careers</span></div>
-    <h1>Build your career at Core5</h1>
-    <p class="lead">Join a team with 100+ years of combined experience, working on real cloud, security and data challenges for 1000+ customers worldwide.</p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-head center reveal" style="margin-left:auto;margin-right:auto;">
-      <h2>What it's like to work here</h2>
-    </div>
-    <div class="value-grid">
-      <div class="value-card reveal spotlight">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg></div>
-        <h4>Real ownership</h4>
-        <p>Work directly with clients and own outcomes end to end.</p>
-      </div>
-      <div class="value-card reveal spotlight">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div>
-        <h4>Learn from experts</h4>
-        <p>Work alongside a team with over 100 years of combined experience.</p>
-      </div>
-      <div class="value-card reveal spotlight">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg></div>
-        <h4>Global exposure</h4>
-        <p>Support customers across industries and geographies.</p>
-      </div>
-      <div class="value-card reveal spotlight">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></div>
-        <h4>Growth-focused</h4>
-        <p>Certifications, mentorship and a clear path to progress.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section bg-mist">
-  <div class="container">
-    <div class="section-head reveal">
-      <h2>Current openings</h2>
-      <p>Don't see the right fit? Send us your resume anyway — we're always looking for great people.</p>
-    </div>
-    <div class="job-list">
-      <div class="job-row reveal spotlight">
-        <div>
-          <h4>Cloud Solutions Architect</h4>
-          <div class="job-meta">
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg>Mumbai / Lucknow · On-site</span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3M12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>Full-time</span>
+    <section class="section">
+      <div class="container">
+        <div class="section-head center reveal" style="margin-left:auto;margin-right:auto;">
+          <h2>What it's like to work here</h2>
+        </div>
+        <div class="value-grid">
+          <div class="value-card reveal spotlight">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" />
+              </svg></div>
+            <h4>Real ownership</h4>
+            <p>Work directly with clients and own outcomes end to end.</p>
+          </div>
+          <div class="value-card reveal spotlight">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3" />
+                <path
+                  d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8" />
+              </svg></div>
+            <h4>Learn from experts</h4>
+            <p>Work alongside a team with over 100 years of combined experience.</p>
+          </div>
+          <div class="value-card reveal spotlight">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20" />
+              </svg></div>
+            <h4>Global exposure</h4>
+            <p>Support customers across industries and geographies.</p>
+          </div>
+          <div class="value-card reveal spotlight">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 6L9 17l-5-5" />
+              </svg></div>
+            <h4>Growth-focused</h4>
+            <p>Certifications, mentorship and a clear path to progress.</p>
           </div>
         </div>
-        <button type="button" class="btn btn-dark btn-sm co5-apply-btn">Apply now</button>
       </div>
-      <div class="job-row reveal spotlight">
-        <div>
-          <h4>DevOps Engineer</h4>
-          <div class="job-meta">
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg>Mumbai / Lucknow · On-site</span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3M12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>Full-time</span>
+    </section>
+
+    <section class="section-tight bg-mist">
+      <div class="container">
+        <div class="section-head reveal" style="margin-bottom: 36px;">
+          <h2>Current openings</h2>
+          <p>Don't see the right fit? Send us your resume anyway — we're always looking for great people.</p>
+        </div>
+        <div class="job-list">
+          <div class="job-row reveal spotlight">
+            <div>
+              <h4>Techno Commercial - Executive/Manager</h4>
+              <div class="job-meta">
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>Mumbai / Lucknow · On-site</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 8v4l3 3M12 2a10 10 0 100 20 10 10 0 000-20z" />
+                  </svg>Full-time</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-dark btn-sm co5-apply-btn">Apply now</button>
           </div>
         </div>
-        <button type="button" class="btn btn-dark btn-sm co5-apply-btn">Apply now</button>
       </div>
-      <div class="job-row reveal spotlight">
-        <div>
-          <h4>Security Analyst</h4>
-          <div class="job-meta">
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg>Mumbai / Lucknow · On-site</span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3M12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>Full-time</span>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div>
+            <h2>Don't see a role that fits?</h2>
+            <p>Send us your resume — we'd love to hear from you.</p>
+          </div>
+          <div class="cta-actions">
+            <button type="button" class="btn btn-primary btn-magnetic co5-apply-btn"
+              data-position="General Application">Send your resume</button>
           </div>
         </div>
-        <button type="button" class="btn btn-dark btn-sm co5-apply-btn">Apply now</button>
       </div>
-      <div class="job-row reveal spotlight">
-        <div>
-          <h4>Data Engineer</h4>
-          <div class="job-meta">
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg>Mumbai / Lucknow · On-site</span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3M12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>Full-time</span>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-statement">
+        <p>Reliable<i>.</i> Innovative<i>.</i><br>Future ready<i>.</i></p>
+        <a href="contact.html" class="btn btn-gold">Get a quote <svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M13 5l7 7-7 7" />
+          </svg></a>
+      </div>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="assets/img/logo.png" alt="Core5 Systems &amp; Services" width="1600" height="575" loading="lazy">
+          <p>We believe in a symbiotic relationship between humans and the future of tech. We leverage technology to its
+            full potential to hyper-automate our own processes.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />
+              </svg></a>
+            <a href="#" aria-label="X / Twitter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <path d="M4 4l16 16M20 4L4 20" />
+              </svg></a>
+            <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <rect x="2" y="5" width="20" height="14" rx="4" />
+                <path d="M10 9l5 3-5 3z" />
+              </svg></a>
+            <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+                <path d="M10 9v12M10 13a4 4 0 018 0v8" />
+              </svg></a>
+            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" />
+              </svg></a>
           </div>
         </div>
-        <button type="button" class="btn btn-dark btn-sm co5-apply-btn">Apply now</button>
-      </div>
-      <div class="job-row reveal spotlight">
-        <div>
-          <h4>Business Development Executive</h4>
-          <div class="job-meta">
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg>Mumbai / Lucknow · On-site</span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3M12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>Full-time</span>
-          </div>
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="case-studies.html">Case Studies</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
         </div>
-        <button type="button" class="btn btn-dark btn-sm co5-apply-btn">Apply now</button>
-      </div>
-      <div class="job-row reveal spotlight">
-        <div>
-          <h4>Techno Commercial - Executive/Manager</h4>
-          <div class="job-meta">
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg>Mumbai / Lucknow · On-site</span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3M12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>Full-time</span>
-          </div>
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="services.html#cloud">Cloud Strategy &amp; Consulting</a></li>
+            <li><a href="services.html#cloud">Migration Services</a></li>
+            <li><a href="services.html#devops">DevOps &amp; CI/CD</a></li>
+            <li><a href="services.html#security">Security &amp; Compliance</a></li>
+            <li><a href="services.html#data">AI &amp; Machine Learning</a></li>
+            <li><a href="services.html#erp">Enterprise Resource Planning</a></li>
+          </ul>
         </div>
-        <button type="button" class="btn btn-dark btn-sm co5-apply-btn">Apply now</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="cta-banner reveal">
-      <div>
-        <h2>Don't see a role that fits?</h2>
-        <p>Send us your resume — we'd love to hear from you.</p>
-      </div>
-      <div class="cta-actions">
-        <button type="button" class="btn btn-primary btn-magnetic co5-apply-btn" data-position="General Application">Send your resume</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-statement">
-      <p>Reliable<i>.</i> Innovative<i>.</i><br>Future ready<i>.</i></p>
-      <a href="contact.html" class="btn btn-gold">Get a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
-    </div>
-    <div class="footer-top">
-      <div class="footer-brand">
-        <img src="assets/img/logo.png" alt="Core5 Systems &amp; Services" width="1600" height="575" loading="lazy">
-        <p>We believe in a symbiotic relationship between humans and the future of tech. We leverage technology to its full potential to hyper-automate our own processes.</p>
-        <div class="footer-social">
-          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
-          <a href="#" aria-label="X / Twitter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
-          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></a>
-          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M10 9v12M10 13a4 4 0 018 0v8"/></svg></a>
-          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul class="footer-contact">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+              </svg><a href="tel:+919930419595">99304 19595</a></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg><span>Mumbai · Noida · Lucknow · Singapore</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16v16H4z" />
+                <path d="M22 6l-10 7L2 6" />
+              </svg><span><a href="mailto:info@core5.co.in">info@core5.co.in</a><br><a
+                  href="mailto:sales@core5.co.in">sales@core5.co.in</a></span></li>
+          </ul>
         </div>
       </div>
-      <div class="footer-col">
-        <h5>Quick Links</h5>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="case-studies.html">Case Studies</a></li>
-          <li><a href="careers.html">Careers</a></li>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Services</h5>
-        <ul>
-          <li><a href="services.html#cloud">Cloud Strategy &amp; Consulting</a></li>
-          <li><a href="services.html#cloud">Migration Services</a></li>
-          <li><a href="services.html#devops">DevOps &amp; CI/CD</a></li>
-          <li><a href="services.html#security">Security &amp; Compliance</a></li>
-          <li><a href="services.html#data">AI &amp; Machine Learning</a></li>
-          <li><a href="services.html#erp">Enterprise Resource Planning</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Contact</h5>
-        <ul class="footer-contact">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg><a href="tel:+919930419595">99304 19595</a></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Mumbai · Noida · Lucknow · Singapore</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg><span><a href="mailto:info@core5.co.in">info@core5.co.in</a><br><a href="mailto:sales@core5.co.in">sales@core5.co.in</a></span></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; <span class="year"></span> Core5 Systems &amp; Services Pvt. Ltd. All rights reserved.</p>
-      <div class="footer-bottom-links">
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="contact.html">Contact</a>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<button class="back-top" aria-label="Back to top">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
-</button>
-
-<!-- ===== Job application modal ===== -->
-<div class="co5-modal" id="co5Modal" role="dialog" aria-modal="true" aria-labelledby="co5Title" aria-hidden="true">
-  <div class="co5-modal-backdrop" data-co5-close></div>
-  <div class="co5-dialog">
-    <button type="button" class="co5-close" data-co5-close aria-label="Close">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
-    </button>
-
-    <form class="co5-form" id="co5Form" action="https://formsubmit.co/hr@core5.co.in" method="POST" enctype="multipart/form-data" target="co5ApplyIframe" novalidate>
-      <p class="co5-eyebrow">Apply now</p>
-      <h3 id="co5Title">Apply for this role</h3>
-      <p class="co5-sub" id="co5Role">Core5 Systems &amp; Services</p>
-
-      <div class="co5-row2">
-        <div class="co5-field">
-          <label for="co5First">First name</label>
-          <input type="text" id="co5First" name="First Name" autocomplete="given-name" required>
-        </div>
-        <div class="co5-field">
-          <label for="co5Last">Last name</label>
-          <input type="text" id="co5Last" name="Last Name" autocomplete="family-name" required>
+      <div class="footer-bottom">
+        <p>&copy; <span class="year"></span> Core5 Systems &amp; Services Pvt. Ltd. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="contact.html">Contact</a>
         </div>
       </div>
-      <div class="co5-field">
-        <label for="co5Email">Personal email</label>
-        <input type="email" id="co5Email" name="email" autocomplete="email" required>
-      </div>
-      <div class="co5-field">
-        <label for="co5Phone">Phone number</label>
-        <input type="tel" id="co5Phone" name="Phone" autocomplete="tel" required>
-      </div>
-      <div class="co5-field">
-        <label for="co5Location">Preferred location</label>
-        <select id="co5Location" name="Preferred Location" required>
-          <option value="" disabled selected>Select location</option>
-          <option value="Mumbai">Mumbai</option>
-          <option value="Lucknow">Lucknow</option>
-          <option value="Both / Flexible">Both / Flexible</option>
-        </select>
-      </div>
-      <div class="co5-field">
-        <label for="co5Resume">Resume (PDF or Word, max 10 MB)</label>
-        <label class="co5-file" for="co5Resume">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
-          <span class="co5-file-text" id="co5FileText">Click to upload your resume</span>
-          <input type="file" id="co5Resume" name="Resume" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required>
-        </label>
-      </div>
-      <p class="co5-error" id="co5Error"></p>
+    </div>
+  </footer>
 
-      <!-- FormSubmit control fields -->
-      <input type="hidden" name="_subject" id="co5Subject" value="New job application — Core5">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="Position" id="co5Position" value="">
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="back-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M18 15l-6-6-6 6" />
+    </svg>
+  </button>
 
-      <button type="submit" class="co5-submit" id="co5Submit">
-        <span class="co5-spinner" aria-hidden="true"></span>
-        <span class="co5-submit-label">Submit application</span>
+  <!-- ===== Job application modal ===== -->
+  <div class="co5-modal" id="co5Modal" role="dialog" aria-modal="true" aria-labelledby="co5Title" aria-hidden="true">
+    <div class="co5-modal-backdrop" data-co5-close></div>
+    <div class="co5-dialog">
+      <button type="button" class="co5-close" data-co5-close aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
       </button>
-      <p class="co5-note">By submitting, your details and resume are sent to our HR team at hr@core5.co.in.</p>
-    </form>
 
-    <div class="co5-success" role="status">
-      <div class="co5-check">
-        <svg viewBox="0 0 52 52"><circle class="ring" cx="26" cy="26" r="24"/><path class="tick" d="M15 27l7 7 15-16"/></svg>
+      <form class="co5-form" id="co5Form" action="https://formsubmit.co/hr@core5.co.in" method="POST"
+        enctype="multipart/form-data" target="co5ApplyIframe" novalidate>
+        <p class="co5-eyebrow">Apply now</p>
+        <h3 id="co5Title">Apply for this role</h3>
+        <p class="co5-sub" id="co5Role">Core5 Systems &amp; Services</p>
+
+        <div class="co5-row2">
+          <div class="co5-field">
+            <label for="co5First">First name</label>
+            <input type="text" id="co5First" name="First Name" autocomplete="given-name" required>
+          </div>
+          <div class="co5-field">
+            <label for="co5Last">Last name</label>
+            <input type="text" id="co5Last" name="Last Name" autocomplete="family-name" required>
+          </div>
+        </div>
+        <div class="co5-field">
+          <label for="co5Email">Personal email</label>
+          <input type="email" id="co5Email" name="email" autocomplete="email" required>
+        </div>
+        <div class="co5-field">
+          <label for="co5Phone">Phone number</label>
+          <input type="tel" id="co5Phone" name="Phone" autocomplete="tel" required>
+        </div>
+        <div class="co5-field">
+          <label for="co5Location">Preferred location</label>
+          <select id="co5Location" name="Preferred Location" required>
+            <option value="" disabled selected>Select location</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Lucknow">Lucknow</option>
+            <option value="Both / Flexible">Both / Flexible</option>
+          </select>
+        </div>
+        <div class="co5-field">
+          <label for="co5Resume">Resume (PDF or Word, max 10 MB)</label>
+          <label class="co5-file" for="co5Resume">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12" />
+            </svg>
+            <span class="co5-file-text" id="co5FileText">Click to upload your resume</span>
+            <input type="file" id="co5Resume" name="Resume"
+              accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+              required>
+          </label>
+        </div>
+        <p class="co5-error" id="co5Error"></p>
+
+        <!-- FormSubmit control fields -->
+        <input type="hidden" name="_subject" id="co5Subject" value="New job application — Core5">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="Position" id="co5Position" value="">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <button type="submit" class="co5-submit" id="co5Submit">
+          <span class="co5-spinner" aria-hidden="true"></span>
+          <span class="co5-submit-label">Submit application</span>
+        </button>
+        <p class="co5-note">By submitting, your details and resume are sent to our HR team at hr@core5.co.in.</p>
+      </form>
+
+      <div class="co5-success" role="status">
+        <div class="co5-check">
+          <svg viewBox="0 0 52 52">
+            <circle class="ring" cx="26" cy="26" r="24" />
+            <path class="tick" d="M15 27l7 7 15-16" />
+          </svg>
+        </div>
+        <h3>Application sent successfully</h3>
+        <p>Thank you for applying. Our HR team has received your details and resume, and will be in touch soon.</p>
+        <button type="button" class="btn btn-dark" data-co5-close>Done</button>
       </div>
-      <h3>Application sent successfully</h3>
-      <p>Thank you for applying. Our HR team has received your details and resume, and will be in touch soon.</p>
-      <button type="button" class="btn btn-dark" data-co5-close>Done</button>
     </div>
   </div>
-</div>
-<iframe name="co5ApplyIframe" id="co5ApplyIframe" title="Application submission" style="display:none" aria-hidden="true"></iframe>
+  <iframe name="co5ApplyIframe" id="co5ApplyIframe" title="Application submission" style="display:none"
+    aria-hidden="true"></iframe>
 
-<script src="js/main.js"></script>
-<script>document.querySelector('.back-top').addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });</script>
-<script>
-(function () {
-  var modal = document.getElementById('co5Modal');
-  var form = document.getElementById('co5Form');
-  var iframe = document.getElementById('co5ApplyIframe');
-  var roleEl = document.getElementById('co5Role');
-  var titleEl = document.getElementById('co5Title');
-  var subjectEl = document.getElementById('co5Subject');
-  var positionEl = document.getElementById('co5Position');
-  var fileInput = document.getElementById('co5Resume');
-  var fileText = document.getElementById('co5FileText');
-  var errorEl = document.getElementById('co5Error');
-  var submitBtn = document.getElementById('co5Submit');
-  if (!modal || !form) return;
+  <script src="js/main.js"></script>
+  <script>document.querySelector('.back-top').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });</script>
+  <script>
+    (function () {
+      var modal = document.getElementById('co5Modal');
+      var form = document.getElementById('co5Form');
+      var iframe = document.getElementById('co5ApplyIframe');
+      var roleEl = document.getElementById('co5Role');
+      var titleEl = document.getElementById('co5Title');
+      var subjectEl = document.getElementById('co5Subject');
+      var positionEl = document.getElementById('co5Position');
+      var fileInput = document.getElementById('co5Resume');
+      var fileText = document.getElementById('co5FileText');
+      var errorEl = document.getElementById('co5Error');
+      var submitBtn = document.getElementById('co5Submit');
+      if (!modal || !form) return;
 
-  var lastFocused = null;
-  var submitting = false;
-  var MAX_BYTES = 10 * 1024 * 1024;
+      var lastFocused = null;
+      var submitting = false;
+      var MAX_BYTES = 10 * 1024 * 1024;
 
-  function openModal(position) {
-    lastFocused = document.activeElement;
-    var isGeneral = !position || position === 'General Application';
-    titleEl.textContent = isGeneral ? 'Send us your resume' : 'Apply for this role';
-    roleEl.textContent = isGeneral ? 'General application — Core5 Systems & Services' : position;
-    positionEl.value = position || 'General Application';
-    subjectEl.value = 'New job application — ' + (position || 'General Application');
-    modal.classList.remove('is-done');
-    modal.classList.add('open');
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    setTimeout(function () { document.getElementById('co5First').focus(); }, 60);
-  }
-
-  function closeModal() {
-    modal.classList.remove('open');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    if (!modal.classList.contains('is-done')) resetForm();
-    if (lastFocused && lastFocused.focus) lastFocused.focus();
-  }
-
-  function resetForm() {
-    form.reset();
-    fileText.innerHTML = 'Click to upload your resume';
-    errorEl.classList.remove('show');
-    submitBtn.classList.remove('loading');
-    submitBtn.disabled = false;
-  }
-
-  // Open triggers
-  document.querySelectorAll('.co5-apply-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var pos = btn.getAttribute('data-position');
-      if (!pos) {
-        var row = btn.closest('.job-row');
-        var h = row && row.querySelector('h4');
-        pos = h ? h.textContent.trim() : 'General Application';
+      function openModal(position) {
+        lastFocused = document.activeElement;
+        var isGeneral = !position || position === 'General Application';
+        titleEl.textContent = isGeneral ? 'Send us your resume' : 'Apply for this role';
+        roleEl.textContent = isGeneral ? 'General application — Core5 Systems & Services' : position;
+        positionEl.value = position || 'General Application';
+        subjectEl.value = 'New job application — ' + (position || 'General Application');
+        modal.classList.remove('is-done');
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        setTimeout(function () { document.getElementById('co5First').focus(); }, 60);
       }
-      openModal(pos);
-    });
-  });
 
-  // Close triggers
-  modal.querySelectorAll('[data-co5-close]').forEach(function (el) {
-    el.addEventListener('click', closeModal);
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
-  });
+      function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (!modal.classList.contains('is-done')) resetForm();
+        if (lastFocused && lastFocused.focus) lastFocused.focus();
+      }
 
-  // File name display
-  fileInput.addEventListener('change', function () {
-    errorEl.classList.remove('show');
-    if (fileInput.files && fileInput.files[0]) {
-      var f = fileInput.files[0];
-      fileText.innerHTML = '<b>' + f.name + '</b> · ' + (f.size / 1024 / 1024).toFixed(2) + ' MB';
-    } else {
-      fileText.innerHTML = 'Click to upload your resume';
-    }
-  });
+      function resetForm() {
+        form.reset();
+        fileText.innerHTML = 'Click to upload your resume';
+        errorEl.classList.remove('show');
+        submitBtn.classList.remove('loading');
+        submitBtn.disabled = false;
+      }
 
-  function showError(msg) {
-    errorEl.textContent = msg;
-    errorEl.classList.add('show');
-  }
+      // Open triggers
+      document.querySelectorAll('.co5-apply-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var pos = btn.getAttribute('data-position');
+          if (!pos) {
+            var row = btn.closest('.job-row');
+            var h = row && row.querySelector('h4');
+            pos = h ? h.textContent.trim() : 'General Application';
+          }
+          openModal(pos);
+        });
+      });
 
-  // Submit -> real multipart POST into the hidden iframe (keeps the page, shows the tick)
-  form.addEventListener('submit', function (e) {
-    errorEl.classList.remove('show');
+      // Close triggers
+      modal.querySelectorAll('[data-co5-close]').forEach(function (el) {
+        el.addEventListener('click', closeModal);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+      });
 
-    if (!form.checkValidity()) {
-      e.preventDefault();
-      form.reportValidity();
-      return;
-    }
-    var f = fileInput.files && fileInput.files[0];
-    if (!f) { e.preventDefault(); showError('Please attach your resume.'); return; }
-    if (f.size > MAX_BYTES) { e.preventDefault(); showError('Resume is larger than 10 MB. Please upload a smaller file.'); return; }
+      // File name display
+      fileInput.addEventListener('change', function () {
+        errorEl.classList.remove('show');
+        if (fileInput.files && fileInput.files[0]) {
+          var f = fileInput.files[0];
+          fileText.innerHTML = '<b>' + f.name + '</b> · ' + (f.size / 1024 / 1024).toFixed(2) + ' MB';
+        } else {
+          fileText.innerHTML = 'Click to upload your resume';
+        }
+      });
 
-    // let the native submit proceed into the iframe
-    submitting = true;
-    submitBtn.classList.add('loading');
-    submitBtn.disabled = true;
-    // if the service never responds (network / server down), surface a real error
-    clearTimeout(window.co5Timer);
-    window.co5Timer = setTimeout(markError, 15000);
-  });
+      function showError(msg) {
+        errorEl.textContent = msg;
+        errorEl.classList.add('show');
+      }
 
-  function markDone() {
-    if (!submitting) return; // already handled
-    submitting = false;
-    clearTimeout(window.co5Timer);
-    modal.classList.add('is-done');
-  }
+      // Submit -> real multipart POST into the hidden iframe (keeps the page, shows the tick)
+      form.addEventListener('submit', function (e) {
+        errorEl.classList.remove('show');
 
-  function markError() {
-    if (!submitting) return;
-    submitting = false;
-    clearTimeout(window.co5Timer);
-    submitBtn.classList.remove('loading');
-    submitBtn.disabled = false;
-    errorEl.innerHTML = 'Sorry, we could not send your application right now. Please try again, or email your resume directly to <a href="mailto:hr@core5.co.in" style="color:var(--c-gold-dark);font-weight:600;">hr@core5.co.in</a>.';
-    errorEl.classList.add('show');
-  }
+        if (!form.checkValidity()) {
+          e.preventDefault();
+          form.reportValidity();
+          return;
+        }
+        var f = fileInput.files && fileInput.files[0];
+        if (!f) { e.preventDefault(); showError('Please attach your resume.'); return; }
+        if (f.size > MAX_BYTES) { e.preventDefault(); showError('Resume is larger than 10 MB. Please upload a smaller file.'); return; }
 
-  // iframe load = FormSubmit actually responded -> treat as submitted
-  iframe.addEventListener('load', function () {
-    if (!submitting) return; // ignore the initial blank load
-    markDone();
-  });
-})();
-</script>
+        // let the native submit proceed into the iframe
+        submitting = true;
+        submitBtn.classList.add('loading');
+        submitBtn.disabled = true;
+        // if the service never responds (network / server down), surface a real error
+        clearTimeout(window.co5Timer);
+        window.co5Timer = setTimeout(markError, 15000);
+      });
+
+      function markDone() {
+        if (!submitting) return; // already handled
+        submitting = false;
+        clearTimeout(window.co5Timer);
+        modal.classList.add('is-done');
+      }
+
+      function markError() {
+        if (!submitting) return;
+        submitting = false;
+        clearTimeout(window.co5Timer);
+        submitBtn.classList.remove('loading');
+        submitBtn.disabled = false;
+        errorEl.innerHTML = 'Sorry, we could not send your application right now. Please try again, or email your resume directly to <a href="mailto:hr@core5.co.in" style="color:var(--c-gold-dark);font-weight:600;">hr@core5.co.in</a>.';
+        errorEl.classList.add('show');
+      }
+
+      // iframe load = FormSubmit actually responded -> treat as submitted
+      iframe.addEventListener('load', function () {
+        if (!submitting) return; // ignore the initial blank load
+        markDone();
+      });
+    })();
+  </script>
 </body>
+
 </html>
