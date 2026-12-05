@@ -284,6 +284,17 @@ test('burst protection: too many raw POSTs from one IP -> 429', async () => {
   assert.equal(last.status, 429);
 });
 
+test('no SMTP configured -> visitor sees an error (no fake success)', async () => {
+  const { getTransporter } = require('../server.js');
+  const real = getTransporter();
+  setTransporter(null);
+  try {
+    const r = await submitContact({});
+    assert.equal(r.status, 503);
+    assert.equal(r.data.success, false);
+  } finally { setTransporter(real); }
+});
+
 test('server-side validation still applies after the CAPTCHA', async () => {
   const r = await submitContact({ email: 'not-an-email' });
   assert.equal(r.status, 400);

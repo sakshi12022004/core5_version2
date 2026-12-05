@@ -42,9 +42,14 @@ const cfg = {
 };
 
 const hasSmtp = Boolean(cfg.smtp_user && cfg.smtp_pass);
+// Without SMTP, submissions fail visibly (HTTP 503) instead of pretending to succeed.
+// For local development only, MAIL_MOCK=true logs the email and reports success.
+const mailMock = process.env.MAIL_MOCK === 'true';
 if (!hasSmtp) {
-  console.warn('[Core5] Warning: SMTP credentials missing (set SMTP_USER/SMTP_PASS or mail-config.json).');
-  console.warn('[Core5] Static website is running; contact form emails will be logged to console.');
+  console.error('[Core5] SMTP credentials missing (set SMTP_USER/SMTP_PASS or mail-config.json).');
+  console.error(mailMock
+    ? '[Core5] MAIL_MOCK=true: contact form emails will only be printed here, not sent.'
+    : '[Core5] Contact form submissions will FAIL with an error until SMTP is configured.');
 }
 
 const PORT = process.env.PORT || fileCfg.port || 3000;
@@ -60,6 +65,14 @@ let transporter = hasSmtp
       },
     })
   : null;
+
+// Check the SMTP login once at startup so a bad password shows up in the logs immediately.
+if (transporter && require.main === module) {
+  transporter.verify()
+    .then(() => console.log('[Core5] SMTP login OK: sending as %s to %s', cfg.smtp_user, cfg.contact_to))
+    .catch((err) => console.error('[Core5] SMTP login FAILED (%s:%s as %s): %s',
+      cfg.smtp_host, cfg.smtp_port, cfg.smtp_user, err && err.message));
+}
 
 const app = express();
 // Only trust the configured proxy hops when reading the client IP (never raw X-Forwarded-For).
@@ -207,13 +220,14 @@ app.post('/send', contactGuard, async (req, res) => {
   });
 
   if (!transporter) {
-    console.log('[Core5] Contact form submission (mock/logged, SMTP not configured):');
+    console.error('[Core5] Contact form submission NOT emailed (SMTP not configured):');
     console.log(mail.text);
-    return res.json({ success: true });
+    if (mailMock) return res.json({ success: true });
+    return res.status(503).json({ success: false, message: 'Mail could not be sent.' });
   }
 
   try {
-    await transporter.sendMail({
+    const info = await transporter.sendMail({
       from: '"' + (cfg.from_name || 'Core5 Website') + '" <' + cfg.smtp_user + '>',
       to: cfg.contact_to,
       replyTo: { name: name, address: email },
@@ -221,9 +235,11 @@ app.post('/send', contactGuard, async (req, res) => {
       text: mail.text,
       html: mail.html,
     });
+    console.log('[Core5] Contact mail sent: to=%s accepted=%j rejected=%j id=%s response=%s',
+      cfg.contact_to, info.accepted, info.rejected, info.messageId, info.response);
     res.json({ success: true });
   } catch (err) {
-    console.error('Mail error:', err && err.message);
+    console.error('[Core5] Contact mail FAILED: to=%s error=%s', cfg.contact_to, err && err.message);
     res.status(502).json({ success: false, message: 'Mail could not be sent.' });
   }
 });
@@ -242,7 +258,7 @@ app.use((err, req, res, next) => {
 
 // Never serve server-side code, config or secrets from the project folder
 // (mail-config.json holds the SMTP password; anti-spam/ holds the spam rules).
-const PRIVATE_PATH = /^\/(?:server\.js|app\.py|package(?:-lock)?\.json|mail-config[^/]*|render\.yaml|nginx\.conf|requirements\.txt|DEPLOY\.md|README[^/]*|anti-spam(?:\/|$)|test(?:\/|$)|node_modules(?:\/|$)|\.)/i;
+const PRIVATE_PATH = /^\/(?:server\.js|app\.py|package(?:-lock)?\.json|mail-config[^/]*|render\.yaml|nginx\.conf|requirements\.txt|DEPLOY\.md|README[^/]*|anti-spam(?:\/|$)|test(?:\/|$)|scripts(?:\/|$)|node_modules(?:\/|$)|\.)/i;
 app.use((req, res, next) => {
   let p = req.path;
   try { p = decodeURIComponent(p); } catch (e) { return res.sendStatus(400); }
@@ -259,4 +275,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { app, setTransporter: (t) => { transporter = t; }, cfg };
+module.exports = { app, setTransporter: (t) => { transporter = t; }, getTransporter: () => transporter, cfg };

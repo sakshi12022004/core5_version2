@@ -96,6 +96,28 @@ reasons. The visitor only ever sees a generic "success" for spam.
 
 ---
 
+## Contact emails not arriving?
+
+On the server, in the site folder, with the same environment the site runs with:
+```
+npm run mail-test
+```
+It shows which SMTP account and recipient are in use, logs in and sends one test email, then tells you
+what's wrong: SMTP not configured, wrong or non-App password, port blocked by the host, and so on.
+
+While the site runs, every contact submission writes one line to the Node log (`pm2 logs`, or
+wherever you start `node server.js`):
+- `[Core5] Contact mail sent: to=... accepted=[...]`: Gmail accepted it. Check the Inbox, Spam, and
+  **Sent / All Mail**. Gmail often files mail sent from an account to itself only under Sent.
+- `[Core5] Contact mail FAILED: ...`: the reason is on the line; the visitor saw an error.
+- `[anti-spam] {"event":"spam_blocked",...}`: classified as spam, so no email by design; the reasons are listed.
+- At startup: `[Core5] SMTP login OK` or `[Core5] SMTP login FAILED: ...`.
+
+If SMTP isn't configured, the form now shows the visitor an error instead of a fake "sent".
+For local development without SMTP, start with `MAIL_MOCK=true` to only print emails to the console.
+
+---
+
 ## Notes
 - **Free tier sleeps** after ~15 min of no traffic and cold-starts on the next request
   (first hit can take ~30–50s). For truly always-on, use a paid Render plan or a host like

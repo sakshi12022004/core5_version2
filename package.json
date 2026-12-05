@@ -5,7 +5,8 @@
   "description": "Core5 website contact-form mail service (Gmail SMTP via Nodemailer)",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test test/"
+    "test": "node --test test/",
+    "mail-test": "node scripts/mail-test.js"
   },
   "engines": {
     "node": ">=18"
