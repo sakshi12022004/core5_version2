@@ -68,7 +68,7 @@ async function postApply(fields, file, ip) {
   const fd = new FormData();
   for (const [k, v] of Object.entries(fields)) fd.append(k, v);
   if (file) fd.append('Resume', new Blob([file.bytes], { type: file.type }), file.name);
-  const r = await fetch(base + '/apply', { method: 'POST', headers: { 'X-Forwarded-For': ip, Accept: 'application/json' }, body: fd });
+  const r = await fetch(base + (file && file.path ? file.path : '/send/apply'), { method: 'POST', headers: { 'X-Forwarded-For': ip, Accept: 'application/json' }, body: fd });
   return { status: r.status, data: await r.json() };
 }
 
@@ -104,7 +104,7 @@ test('TRUST_PROXY=true is refused (would trust spoofable X-Forwarded-For)', () =
 test('challenge endpoint: unknown form rejected; response is an image, never the answer', async () => {
   const r = await fetch(base + '/api/captcha?form=nope', { headers: { 'X-Forwarded-For': newIp() } });
   assert.equal(r.status, 400);
-  const r2 = await fetch(base + '/api/captcha?form=contact', { headers: { 'X-Forwarded-For': newIp() } });
+  const r2 = await fetch(base + '/send/captcha?form=contact', { headers: { 'X-Forwarded-For': newIp() } });
   assert.equal(r2.status, 200);
   assert.equal(r2.headers.get('cache-control'), 'no-store');
   const d = await r2.json();
@@ -116,6 +116,21 @@ test('challenge endpoint: unknown form rejected; response is an image, never the
   const payload = JSON.parse(Buffer.from(d.token.split('.')[0], 'base64').toString());
   assert.equal('answer' in payload || 'a' in payload, false, 'answer must not be in the token');
   for (let i = 0; i < 200; i++) assert.ok(antiSpam.captchaService.generate('contact').answer >= 0, 'never negative');
+  // Old path still works as an alias.
+  const r3 = await fetch(base + '/api/captcha?form=careers', { headers: { 'X-Forwarded-For': newIp() } });
+  assert.equal(r3.status, 200);
+  assert.ok((await r3.json()).image);
+});
+
+test('careers: legacy /apply path still accepted (alias of /send/apply)', async () => {
+  const ip = newIp();
+  const c = await getCaptcha('careers', ip);
+  await wait(FILL);
+  const before = sent.length;
+  const r = await postApply(Object.assign({}, legitApply, { captcha_token: c.token, captcha_answer: String(c.answer) }),
+    Object.assign({}, pdf, { path: '/apply' }), ip);
+  assert.deepEqual(r.data, { success: true });
+  assert.equal(sent.length, before + 1);
 });
 
 test('1 + 11. correct CAPTCHA, valid contact form -> email delivered with correct details', async () => {

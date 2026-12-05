@@ -3,9 +3,13 @@
 The site is a Node.js app (`server.js`) that:
 - serves all the static pages, and
 - handles the **Contact** form at `POST /send`, emailing leads to **enquiry@core5.co.in** via Gmail SMTP,
-- handles the **Careers** application form at `POST /apply`, emailing the application with the resume
+- handles the **Careers** application form at `POST /send/apply` (alias `/apply`), emailing the application with the resume
   attached to **hr@core5.co.in** (it used to post straight to FormSubmit.co, which could not be spam-protected),
-- serves CAPTCHA challenges at `GET /api/captcha?form=contact|careers`.
+- serves CAPTCHA challenges at `GET /send/captcha?form=contact|careers` (alias `/api/captcha`).
+
+All form traffic lives under `/send`, so a reverse proxy only needs to forward `/send` (prefix) to
+Node. That proxy rule must allow uploads of at least 12 MB (`client_max_body_size 12m;` in nginx),
+or resumes over 1 MB are rejected with HTTP 413.
 
 Both forms are protected by the shared anti-spam module in `anti-spam/` (signed math CAPTCHA,
 honeypot, minimum fill time, keyword/URL scoring, CAPTCHA-failure lockout and per-IP rate limits).
@@ -111,5 +115,5 @@ npm install
 node server.js
 ```
 Then open http://localhost:3000/contact.html — uses `mail-config.json` for credentials.
-The forms only work when the site is served by `server.js` (they need `/api/captcha`, `/send`, `/apply`).
+The forms only work when the site is served by `server.js` (they need `/send`, `/send/captcha`, `/send/apply`).
 Opening the HTML files directly, or serving them with `app.py`, shows the forms, but the security question can't load.

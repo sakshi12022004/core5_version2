@@ -762,7 +762,7 @@
         </svg>
       </button>
 
-      <form class="co5-form" id="co5Form" action="/apply" method="POST"
+      <form class="co5-form" id="co5Form" action="/send/apply" method="POST"
         enctype="multipart/form-data" novalidate>
         <p class="co5-eyebrow">Apply now</p>
         <h3 id="co5Title">Apply for this role</h3>
@@ -959,6 +959,13 @@
             if (captcha.handleResponse(res.status, res.data)) { unlock(); return; }
             if (res.ok && res.data.success === true) { markDone(); return; }
             if (res.status === 400 && res.data.message) { unlock(); showError(res.data.message); captcha.refresh(); return; }
+            if (res.status === 413) {
+              // Upload rejected by the web server's size limit before reaching the app.
+              unlock(); captcha.refresh();
+              errorEl.innerHTML = 'Your resume file is too large to upload right now. Please try a smaller PDF, or email it to <a href="mailto:hr@core5.co.in" style="color:var(--c-gold-dark);font-weight:600;">hr@core5.co.in</a>.';
+              errorEl.classList.add('show');
+              return;
+            }
             markError();
           })
           .catch(function () { clearTimeout(timer); markError(); });

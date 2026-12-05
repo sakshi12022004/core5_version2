@@ -1,5 +1,5 @@
 /**
- * GET /api/captcha?form=<name>[&prev=<previous token>]  ->  { token, image, expiresIn }
+ * GET /send/captcha?form=<name>  (alias: /api/captcha)[&prev=<previous token>]  ->  { token, image, expiresIn }
  * `image` is an SVG data URI of the distorted question ("9 + 9 = ?").
  * `prev` lets a replacement challenge keep the original signed form-start time.
  * The response never contains the answer or anything derived from the secret
@@ -12,7 +12,9 @@ function createCaptchaRouter({ config, captchaService, rateLimiter }) {
   const router = express.Router();
 
   router.get(
-    '/api/captcha',
+    // Served under /send/ so it works behind any proxy that already forwards the
+    // contact form's /send path (as the production nginx does). /api/captcha is kept as an alias.
+    ['/send/captcha', '/api/captcha'],
     rateLimiter.middleware('captcha-issue', config.challengeLimit),
     (req, res) => {
       const form = String(req.query.form || '');

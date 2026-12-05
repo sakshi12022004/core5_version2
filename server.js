@@ -73,14 +73,14 @@ app.use(express.json({ limit: '50kb' }));
 
 if (antiSpam.config.logClientIp) {
   // Temporary aid for choosing TRUST_PROXY on a new host (see DEPLOY.md).
-  app.use('/api/captcha', (req, res, next) => {
+  app.use(['/send/captcha', '/api/captcha'], (req, res, next) => {
     console.log('[anti-spam] ip=%s ips=%j xff=%s remote=%s', req.ip, req.ips,
       req.headers['x-forwarded-for'] || '', req.socket.remoteAddress);
     next();
   });
 }
 
-// CAPTCHA challenge endpoint: GET /api/captcha?form=contact|careers
+// CAPTCHA challenge endpoint: GET /send/captcha?form=contact|careers (alias /api/captcha)
 app.use(antiSpam.routes);
 
 // Allow the form to post even if the site is served from another origin
@@ -319,7 +319,9 @@ function buildApplicationEmail(d) {
   return { html: html, text: textBody };
 }
 
-app.post('/apply', careersGuard, async (req, res) => {
+// /send/apply is the primary path (forwarded by any proxy that forwards /send);
+// /apply is kept as an alias.
+app.post(['/send/apply', '/apply'], careersGuard, async (req, res) => {
   const b = req.body || {};
   const first = line(b['First Name'], 60);
   const last = line(b['Last Name'], 60);
