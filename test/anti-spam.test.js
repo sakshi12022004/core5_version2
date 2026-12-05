@@ -64,20 +64,6 @@ async function postContact(fields, ip) {
   return { status: r.status, data: await r.json() };
 }
 
-async function postApply(fields, file, ip) {
-  const fd = new FormData();
-  for (const [k, v] of Object.entries(fields)) fd.append(k, v);
-  if (file) fd.append('Resume', new Blob([file.bytes], { type: file.type }), file.name);
-  const r = await fetch(base + (file && file.path ? file.path : '/send/apply'), { method: 'POST', headers: { 'X-Forwarded-For': ip, Accept: 'application/json' }, body: fd });
-  return { status: r.status, data: await r.json() };
-}
-
-const pdf = { bytes: Buffer.from('%PDF-1.4\n%test resume\n'), type: 'application/pdf', name: 'resume.pdf' };
-const legitApply = {
-  'First Name': 'Rahul', 'Last Name': 'Verma', email: 'rahul@example.com', Phone: '9876543210',
-  'Preferred Location': 'Mumbai', Position: 'Business Development Executive', _honey: '',
-};
-
 async function submitContact(extra, ip, opts) {
   ip = ip || newIp();
   const c = await getCaptcha('contact', ip);
@@ -117,20 +103,9 @@ test('challenge endpoint: unknown form rejected; response is an image, never the
   assert.equal('answer' in payload || 'a' in payload, false, 'answer must not be in the token');
   for (let i = 0; i < 200; i++) assert.ok(antiSpam.captchaService.generate('contact').answer >= 0, 'never negative');
   // Old path still works as an alias.
-  const r3 = await fetch(base + '/api/captcha?form=careers', { headers: { 'X-Forwarded-For': newIp() } });
+  const r3 = await fetch(base + '/api/captcha?form=contact', { headers: { 'X-Forwarded-For': newIp() } });
   assert.equal(r3.status, 200);
   assert.ok((await r3.json()).image);
-});
-
-test('careers: legacy /apply path still accepted (alias of /send/apply)', async () => {
-  const ip = newIp();
-  const c = await getCaptcha('careers', ip);
-  await wait(FILL);
-  const before = sent.length;
-  const r = await postApply(Object.assign({}, legitApply, { captcha_token: c.token, captcha_answer: String(c.answer) }),
-    Object.assign({}, pdf, { path: '/apply' }), ip);
-  assert.deepEqual(r.data, { success: true });
-  assert.equal(sent.length, before + 1);
 });
 
 test('1 + 11. correct CAPTCHA, valid contact form -> email delivered with correct details', async () => {
@@ -316,57 +291,13 @@ test('server-side validation still applies after the CAPTCHA', async () => {
   assert.equal(r.mailed, 0);
 });
 
-test('12. careers / Business Development Executive application -> email to HR with resume', async () => {
-  const ip = newIp();
-  const c = await getCaptcha('careers', ip);
-  await wait(FILL);
-  const before = sent.length;
-  const r = await postApply(Object.assign({}, legitApply, { captcha_token: c.token, captcha_answer: String(c.answer) }), pdf, ip);
-  assert.deepEqual([r.status, r.data], [200, { success: true }]);
-  assert.equal(sent.length, before + 1);
-  const m = sent[sent.length - 1];
-  assert.equal(m.to, 'hr@core5.co.in');
-  assert.equal(m.subject, 'New job application — Business Development Executive');
-  assert.deepEqual(m.replyTo, { name: 'Rahul Verma', address: 'rahul@example.com' });
-  assert.equal(m.attachments.length, 1);
-  assert.equal(m.attachments[0].filename, 'Resume-Rahul-Verma.pdf');
-  assert.ok(m.attachments[0].content.equals(pdf.bytes));
-});
-
-test('careers: CAPTCHA required, honeypot silent, bad files rejected', async () => {
-  // no captcha
-  let r = await postApply(legitApply, pdf, newIp());
-  assert.equal(r.data.code, 'captcha_invalid');
-
-  const go = async (fields, file) => {
-    const ip = newIp();
-    const c = await getCaptcha('careers', ip);
-    await wait(FILL);
-    const before = sent.length;
-    const res = await postApply(Object.assign({}, legitApply, { captcha_token: c.token, captcha_answer: String(c.answer) }, fields), file, ip);
-    return Object.assign(res, { mailed: sent.length - before });
-  };
-
-  r = await go({ _honey: 'x' }, pdf);
-  assert.deepEqual([r.data, r.mailed], [{ success: true }, 0]);
-
-  r = await go({}, { bytes: Buffer.from('MZ\x90\x00 not a pdf'), type: 'application/pdf', name: 'resume.pdf' });
+test('careers form is not handled by this server (it posts to FormSubmit); no mail endpoint left behind', async () => {
+  for (const p of ['/send/apply', '/apply']) {
+    const r = await fetch(base + p, { method: 'POST', headers: { 'X-Forwarded-For': newIp() } });
+    assert.equal(r.status, 404, p);
+  }
+  const r = await fetch(base + '/send/captcha?form=careers', { headers: { 'X-Forwarded-For': newIp() } });
   assert.equal(r.status, 400);
-  assert.equal(r.mailed, 0);
-
-  r = await go({}, { bytes: Buffer.from('#!/bin/sh'), type: 'application/x-sh', name: 'resume.sh' });
-  assert.equal(r.status, 400);
-
-  r = await go({}, { bytes: Buffer.concat([Buffer.from('%PDF-'), Buffer.alloc(10 * 1024 * 1024 + 10)]), type: 'application/pdf', name: 'big.pdf' });
-  assert.equal(r.status, 400);
-  assert.match(r.data.message, /10 MB/);
-
-  r = await go({ 'Preferred Location': 'Mars' }, pdf);
-  assert.equal(r.status, 400);
-
-  r = await go({}, null);
-  assert.equal(r.status, 400);
-  assert.match(r.data.message, /resume/i);
 });
 
 test('MemoryStore: counters expire and setOnce is single-use', async () => {

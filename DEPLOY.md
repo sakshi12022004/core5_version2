@@ -3,15 +3,15 @@
 The site is a Node.js app (`server.js`) that:
 - serves all the static pages, and
 - handles the **Contact** form at `POST /send`, emailing leads to **enquiry@core5.co.in** via Gmail SMTP,
-- handles the **Careers** application form at `POST /send/apply` (alias `/apply`), emailing the application with the resume
-  attached to **hr@core5.co.in** (it used to post straight to FormSubmit.co, which could not be spam-protected),
-- serves CAPTCHA challenges at `GET /send/captcha?form=contact|careers` (alias `/api/captcha`).
+- serves CAPTCHA challenges at `GET /send/captcha?form=contact` (alias `/api/captcha`).
 
-All form traffic lives under `/send`, so a reverse proxy only needs to forward `/send` (prefix) to
-Node. That proxy rule must allow uploads of at least 12 MB (`client_max_body_size 12m;` in nginx),
-or resumes over 1 MB are rejected with HTTP 413.
+The **Careers** application form posts directly to FormSubmit.co (hr@core5.co.in) and does not use
+this server or the CAPTCHA.
 
-Both forms are protected by the shared anti-spam module in `anti-spam/` (signed math CAPTCHA,
+All of the app's form traffic lives under `/send`, so a reverse proxy only needs to forward `/send`
+(prefix) to Node.
+
+The Contact form is protected by the shared anti-spam module in `anti-spam/` (signed math CAPTCHA,
 honeypot, minimum fill time, keyword/URL scoring, CAPTCHA-failure lockout and per-IP rate limits).
 
 The app password is **never** committed — it's read from **environment variables** on the host
@@ -44,7 +44,6 @@ In the service's **Environment** tab, add:
 | `CONTACT_TO`| `enquiry@core5.co.in`                    |
 | `SMTP_PORT` | `465`                                    |
 | `SMTP_SECURE` | `true`                                 |
-| `CAREERS_TO` | `hr@core5.co.in`                        |
 | `CAPTCHA_SECRET` | random string, 32+ chars (render.yaml generates one) |
 | `TRUST_PROXY` | `1` (number of proxy hops in front of the app, see below) |
 | `NODE_ENV` | `production`                              |
@@ -77,8 +76,8 @@ the DNS records Render shows at your domain registrar.
 | `CAPTCHA_TTL_MIN` | `10` | Minutes a question stays valid. |
 | `CAPTCHA_MAX_FAILURES` / `CAPTCHA_FAILURE_WINDOW_MIN` | `6` / `15` | Failed answers per IP before a temporary lockout. |
 | `ANTI_SPAM_MIN_FILL_MS` | `2000` | Submissions faster than this, measured from when the form loaded, are treated as bots. |
-| `CONTACT_ACCEPTED_MAX` / `CAREERS_ACCEPTED_MAX` | `5` / `3` per hour | Submissions per IP that passed the CAPTCHA. |
-| `CONTACT_ATTEMPTS_MAX` / `CAREERS_ATTEMPTS_MAX` | `20` / `15` per 15 min | All POSTs per IP (burst protection). |
+| `CONTACT_ACCEPTED_MAX` | `5` per hour | Contact submissions per IP that passed the CAPTCHA. |
+| `CONTACT_ATTEMPTS_MAX` | `20` per 15 min | All contact POSTs per IP (burst protection). |
 
 Spam keywords, URL thresholds and scoring weights are in `anti-spam/anti-spam.config.js`.
 
@@ -115,5 +114,5 @@ npm install
 node server.js
 ```
 Then open http://localhost:3000/contact.html — uses `mail-config.json` for credentials.
-The forms only work when the site is served by `server.js` (they need `/send`, `/send/captcha`, `/send/apply`).
-Opening the HTML files directly, or serving them with `app.py`, shows the forms, but the security question can't load.
+The contact form only works when the site is served by `server.js` (it needs `/send` and `/send/captcha`).
+Opening the HTML files directly, or serving them with `app.py`, shows the form, but the security question can't load.

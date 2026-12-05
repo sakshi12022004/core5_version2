@@ -77,10 +77,6 @@ module.exports = {
       attempts: { max: int('CONTACT_ATTEMPTS_MAX', 20), windowMs: 15 * MIN },
       accepted: { max: int('CONTACT_ACCEPTED_MAX', 5), windowMs: 60 * MIN },
     },
-    careers: {
-      attempts: { max: int('CAREERS_ATTEMPTS_MAX', 15), windowMs: 15 * MIN },
-      accepted: { max: int('CAREERS_ACCEPTED_MAX', 3), windowMs: 60 * MIN },
-    },
   },
 
   // Spam scoring. A submission is treated as spam when score >= threshold.
