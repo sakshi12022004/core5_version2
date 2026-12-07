@@ -762,8 +762,8 @@
         </svg>
       </button>
 
-      <form class="co5-form" id="co5Form" action="https://formsubmit.co/hr@core5.co.in" method="POST"
-        enctype="multipart/form-data" target="co5ApplyIframe" novalidate>
+      <form class="co5-form" id="co5Form" action="/send/apply" method="POST"
+        enctype="multipart/form-data" novalidate>
         <p class="co5-eyebrow">Apply now</p>
         <h3 id="co5Title">Apply for this role</h3>
         <p class="co5-sub" id="co5Role">Core5 Systems &amp; Services</p>
@@ -940,37 +940,53 @@
         if (!f) { e.preventDefault(); showError('Please attach your resume.'); return; }
         if (f.size > MAX_BYTES) { e.preventDefault(); showError('Resume is larger than 10 MB. Please upload a smaller file.'); return; }
 
-        // let the native submit proceed into the iframe
-        submitting = true;
-        submitBtn.classList.add('loading');
-        submitBtn.disabled = true;
-        // if the service never responds (network / server down), surface a real error
-        clearTimeout(window.co5Timer);
-        window.co5Timer = setTimeout(markError, 15000);
+        // Submit directly to /send/apply with resume attachment
+    e.preventDefault();
+    submitting = true;
+    submitBtn.classList.add('loading');
+    submitBtn.disabled = true;
+    clearTimeout(window.co5Timer);
+    window.co5Timer = setTimeout(markError, 15000);
+
+    fetch(form.getAttribute('action') || '/send/apply', {
+      method: 'POST',
+      body: new FormData(form)
+    })
+      .then(function (resp) {
+        return resp.json().catch(function () { return { success: resp.ok }; }).then(function (data) {
+          if (resp.ok && data && data.success) {
+            markDone();
+          } else {
+            markError((data && data.message) || 'Sorry, we could not send your application right now.');
+          }
+        });
+      })
+      .catch(function () {
+        markError();
       });
+  });
 
-      function markDone() {
-        if (!submitting) return; // already handled
-        submitting = false;
-        clearTimeout(window.co5Timer);
-        modal.classList.add('is-done');
-      }
+  function markDone() {
+    if (!submitting) return;
+    submitting = false;
+    clearTimeout(window.co5Timer);
+    submitBtn.classList.remove('loading');
+    submitBtn.disabled = false;
+    modal.classList.add('is-done');
+  }
 
-      function markError() {
-        if (!submitting) return;
-        submitting = false;
-        clearTimeout(window.co5Timer);
-        submitBtn.classList.remove('loading');
-        submitBtn.disabled = false;
-        errorEl.innerHTML = 'Sorry, we could not send your application right now. Please try again, or email your resume directly to <a href="mailto:hr@core5.co.in" style="color:var(--c-gold-dark);font-weight:600;">hr@core5.co.in</a>.';
-        errorEl.classList.add('show');
-      }
+  function markError(customMsg) {
+    if (!submitting) return;
+    submitting = false;
+    clearTimeout(window.co5Timer);
+    submitBtn.classList.remove('loading');
+    submitBtn.disabled = false;
+    var baseMsg = customMsg || 'Sorry, we could not send your application right now. Please try again, or email your resume directly to';
+    errorEl.innerHTML = baseMsg + ' <a href="mailto:hr@core5.co.in" style="color:var(--c-gold-dark);font-weight:600;">hr@core5.co.in</a>.';
+    errorEl.classList.add('show');
+  }
 
-      // iframe load = FormSubmit actually responded -> treat as submitted
-      iframe.addEventListener('load', function () {
-        if (!submitting) return; // ignore the initial blank load
-        markDone();
-      });
+  // iframe load listener removed (using fetch() against /send/apply instead)
     })();
   </script>
 </body>

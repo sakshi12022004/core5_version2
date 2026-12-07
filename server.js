@@ -17,6 +17,7 @@
 const fs = require('fs');
 const path = require('path');
 const express = require('express');
+const multer = require('multer');
 const nodemailer = require('nodemailer');
 const antiSpam = require('./anti-spam');
 
@@ -242,6 +243,66 @@ app.post('/send', contactGuard, async (req, res) => {
     console.error('[Core5] Contact mail FAILED: to=%s error=%s', cfg.contact_to, err && err.message);
     res.status(502).json({ success: false, message: 'Mail could not be sent.' });
   }
+});
+
+
+const uploadResume = multer({
+storage: multer.memoryStorage(),
+limits: { fileSize: 10 * 1024 * 1024 },
+});
+
+app.post('/send/apply', (req, res, next) => {
+uploadResume.single('Resume')(req, res, (err) => {
+if (err) {
+  const msg = err.code === 'LIMIT_FILE_SIZE' ? 'Resume is larger than 10 MB.' : 'Invalid resume upload.';
+  return res.status(400).json({ success: false, message: msg });
+}
+next();
+});
+}, async (req, res) => {
+const b = req.body || {};
+const first = String(b['First Name'] || '').trim();
+const last = String(b['Last Name'] || '').trim();
+const email = String(b.email || '').trim();
+const phone = String(b.Phone || '').trim();
+const location = String(b['Preferred Location'] || '').trim();
+const role = String(b.Role || b.role || 'Careers Application').trim();
+
+if (!first || !email || !phone || !req.file) {
+return res.status(400).json({ success: false, message: 'Please complete all required fields and attach a resume.' });
+}
+
+const careersTo = process.env.CAREERS_TO || cfg.careers_to || 'hr@core5.co.in';
+const text = [
+'Role: ' + role,
+'Name: ' + [first, last].filter(Boolean).join(' '),
+'Email: ' + email,
+'Phone: ' + phone,
+'Preferred Location: ' + location,
+'Resume: ' + req.file.originalname + ' (' + req.file.size + ' bytes)',
+].join('\n');
+
+if (!transporter) {
+console.error('[Core5] Career application NOT emailed (SMTP not configured):\n' + text);
+if (mailMock) return res.json({ success: true });
+return res.status(503).json({ success: false, message: 'Mail service is not configured.' });
+}
+
+try {
+await transporter.sendMail({
+  from: '"' + (cfg.from_name || 'Core5 Website') + '" <' + cfg.smtp_user + '>',
+  to: careersTo,
+  replyTo: { name: [first, last].filter(Boolean).join(' ') || email, address: email },
+  subject: 'Job Application — ' + [first, last].filter(Boolean).join(' ') + ' (' + role + ')',
+  text: text,
+  attachments: [{ filename: req.file.originalname, content: req.file.buffer, contentType: req.file.mimetype }],
+});
+console.log('[Core5] Career application sent to %s from %s', careersTo, email);
+return res.json({ success: true });
+} catch (err) {
+console.error('[Core5] Career mail FAILED to %s:', careersTo, err && err.message);
+return res.status(502).json({ success: false, message: 'Could not send application right now.' });
+}
 });
 
 // JSON errors for the form endpoints (malformed bodies, store errors).
