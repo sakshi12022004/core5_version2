@@ -1,9 +1,11 @@
 node_modules/
-.DS_Store
-Thumbs.db
-*.log
-
-# Mail secrets — never commit the live SMTP app password
-mail-config.php
 mail-config.json
+mail-config*.json
 .env
+.env.*
+*.log
+*.bak
+*.bak.*
+*.zip
+*.tar.gz
+.DS_Store
