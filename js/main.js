@@ -19,6 +19,14 @@ document.addEventListener('DOMContentLoaded', function () {
   window.addEventListener('resize', onScroll);
   onScroll();
 
+  /* ---------- ekBharat.ai announcement bar ---------- */
+  var ekbBar = document.getElementById('ekbBar');
+  var ekbClose = ekbBar && ekbBar.querySelector('.ekb-bar-close');
+  if (ekbClose) ekbClose.addEventListener('click', function () {
+    ekbBar.hidden = true;
+    try { sessionStorage.setItem('ekbBarClosed', '1'); } catch (e) {} // stays hidden for this tab session
+  });
+
   /* ---------- Mobile nav ---------- */
   var toggle = document.querySelector('.nav-toggle');
   var mobileNav = document.querySelector('.mobile-nav');
