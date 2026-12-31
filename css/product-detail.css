@@ -102,6 +102,23 @@
   .product-hero-logo img { height: 96px; max-width: 82vw; }
 }
 
+/* Full-colour Ekbharat.ai wordmark: show true colours on a light plate (skip the white-silhouette filter) */
+.product-hero-logo--brand {
+  background: #ffffff;
+  padding: 16px 22px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
+}
+.product-hero-logo--brand img {
+  filter: none;
+  height: 84px;
+  max-width: 560px;
+}
+@media (max-width: 600px) {
+  .product-hero-logo--brand { padding: 12px 16px; }
+  .product-hero-logo--brand img { height: 56px; max-width: 78vw; }
+}
+
 .product-breadcrumb-badge {
   display: inline-flex;
   align-items: center;

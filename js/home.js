@@ -1146,7 +1146,7 @@
         ]
       },
       myorg: {
-        title: "MyOrg",
+        title: "Org+",
         category: "Google Enterprise & Education Plus Governance Suite",
         iconImg: "assets/img/products/myorg.svg",
         iconClass: "pi-myorg",
@@ -1161,9 +1161,9 @@
         ]
       },
       bharatai: {
-        title: "Bharat.ai",
+        title: "Ekbharat.ai",
         category: "GPU Compute Sales & Rental, Agentic AI & Custom Solutions",
-        iconImg: "assets/img/products/bharat-ai.svg",
+        iconImg: "assets/img/products/ekbharat-logo-800.webp",
         iconClass: "pi-bharatai",
         iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>',
         target: "Enterprises, AI startups, researchers, BFSI aur tech companies jinko dedicated GPU compute, autonomous agents aur custom AI solutions chahiye.",
